@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>董小锅 · 信息收集表（已预填待补全）</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--brand:#1d4ed8;--brand2:#0891b2;--ok:#059669;--warn:#dc2626;--soft:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 80px}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:16px;padding:22px 20px;margin-bottom:16px}
+header h1{margin:0 0 6px;font-size:20px}
+header p{margin:0;color:#bfdbfe;font-size:13px}
+.hintbar{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 13px;font-size:13px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.card h2 .no{background:var(--brand);color:#fff;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px}
+.card .sub{color:var(--mut);font-size:12px;margin:0 0 14px}
+.q{border-top:1px solid var(--line);padding:11px 0}
+.q:first-of-type{border-top:0}
+.q label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.q label .req{color:var(--warn)}
+.q label .u{font-weight:400;color:var(--mut);font-size:12px}
+input[type=text],input[type=number]{width:100%;max-width:240px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;font-family:inherit}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:13px;background:#fff;user-select:none;transition:.12s}
+.opt.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.actions{position:sticky;bottom:0;background:rgba(241,245,249,.96);backdrop-filter:blur(6px);padding:12px 0 4px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+button{border:0;border-radius:10px;padding:12px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.b1{background:var(--brand);color:#fff;flex:1}
+.b2{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.b3{background:#fff;color:var(--mut);border:1px solid var(--line)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 0}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:.2s}
+#out{display:none;background:#0f172a;color:#d1fae5;border-radius:12px;padding:14px;font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin-top:14px}
+.tip{font-size:12px;color:var(--mut);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>餐饮经营信息收集表</h1>
+  <p>15 分钟五元体检 · 只填数字，专业评分由顾问完成</p>
+  <div class="bar"><i id="prog"></i></div>
+</header>
+
+<div class="hintbar">👋 老板你好：这是根据你的初步信息<strong>预填的版本</strong>，蓝色数字是我填的，麻烦你<strong>核对一遍</strong>，把空着的补上。填完点最下方「生成汇报文本」，把内容<strong>全选复制发给我</strong>。</div>
+<div style="background:#eff6ff;border:1px solid #93c5fd;color:#1e3a8a;border-radius:10px;padding:10px 13px;font-size:13px;margin-bottom:16px">
+<b>⚠️ 需要你确认 / 补充的两件事：</b><br>
+1. <b>房租数字有误</b>：原来填的是「5000万」，应为 <b>5000 元/月</b>，我已按 <b>0.5 万元/月</b> 预填 — 请确认对不对。<br>
+2. <b>还缺 7 项数字</b>（同比、复购、回本、会员数、点评评分、损耗、采购价优势），空着的格子麻烦补一下，填大概就行。
+</div>
+
+<div id="form"></div>
+
+<div class="actions">
+  <button class="b1" id="btnReport">生成汇报文本（发给我）</button>
+  <button class="b2" id="btnCsv">导出CSV</button>
+  <button class="b3" id="btnJson">导出JSON</button>
+  <button class="b3" id="btnSave">存草稿</button>
+  <button class="b3" id="btnLoad">读草稿</button>
+</div>
+<div id="out"></div>
+<div class="tip" id="foot"></div>
+</div>
+
+<script>
+/* ==================== 问题定义：全部量化 ==================== */
+const SECTIONS=[
+ {t:'门店档案',s:'基础信息',qs:[
+  {id:'name',t:'text',l:'门店名称'},
+  {id:'city',t:'text',l:'城市'},
+  {id:'district',t:'text',l:'所在社区 / 商圈'},
+  {id:'category',t:'choice',l:'主营品类',o:['面馆','快餐','正餐','火锅','烧烤','饮品','烘焙','小吃','其他']},
+  {id:'stores',t:'number',l:'门店数量',u:'家'},
+  {id:'years',t:'number',l:'门店经营了多久',u:'年'},
+  {id:'boss_hours',t:'number',l:'老板本人每天在店里的时间',u:'小时/天'},
+  {id:'price',t:'number',l:'客单价',u:'元'}
+ ]},
+ {t:'关键数字',s:'填大概值即可，用于测算效率',qs:[
+  {id:'rev',t:'number',l:'月营业额',u:'万元'},
+  {id:'size',t:'number',l:'店内面积',u:'㎡'},
+  {id:'staff',t:'number',l:'员工人数',u:'人'},
+  {id:'rent',t:'number',l:'每月房租',u:'万元'},
+  {id:'members',t:'number',l:'会员总数',u:'人'},
+  {id:'active',t:'number',l:'近30天有消费的会员',u:'人'},
+  {id:'invest',t:'number',l:'开店总投入',u:'万元'},
+  {id:'foodcost',t:'number',l:'食材成本占营业额',u:'%'},
+  {id:'cash',t:'number',l:'现金流能支撑',u:'个月'},
+  {id:'waste',t:'number',l:'食材损耗占采购额',u:'%'},
+  {id:'supplier',t:'number',l:'采购价相比市场行情低多少（更贵填负数）',u:'%'}
+ ]},
+ {t:'经营现状',s:'全部填数字，越高/越好就填大，不确定跳过',qs:[
+  {id:'q_trend',t:'number',l:'今年月营业额比去年同期变化（增长填正数，下滑填负数）',u:'%'},
+  {id:'q_freq',t:'number',l:'顾客平均每月来几次',u:'次/月'},
+  {id:'q_channel',t:'number',l:'外卖占营业额比例',u:'%'},
+  {id:'q_compete',t:'number',l:'周边同品类门店比去年增减（变多填正数，变少填负数）',u:'家'},
+  {id:'q_pricev',t:'number',l:'你的客单价比周边同行高多少（更低填负数）',u:'%'},
+  {id:'q_product_top3',t:'number',l:'销量前3的产品占总营业额比例',u:'%'},
+  {id:'q_rentpct',t:'number',l:'房租占营业额比例',u:'%'},
+  {id:'q_brand',t:'number',l:'顾客能主动说出你店名的比例',u:'%'},
+  {id:'q_memberact',t:'number',l:'近30天消费会员占会员总数比例',u:'%'},
+  {id:'q_contact',t:'number',l:'留有电话或微信的顾客占比',u:'%'},
+  {id:'q_wom',t:'number',l:'大众点评评分',u:'分（0-5）'},
+  {id:'q_newcustomer',t:'number',l:'新客中由老客介绍来的比例',u:'%'},
+  {id:'q_referral',t:'number',l:'上个月老客带来新客数量',u:'人'},
+  {id:'q_return',t:'number',l:'顾客复购率（会再来消费的比例）',u:'%'},
+  {id:'q_memberprog',t:'number',l:'会员消费占总营业额比例',u:'%'},
+  {id:'q_data',t:'number',l:'每天花在经营数据上的时间',u:'分钟'},
+  {id:'q_ads',t:'number',l:'每投1元营销费带回多少营业额（如投1000带回3000填3）',u:'倍'},
+  {id:'q_payback',t:'number',l:'开店投入已收回比例',u:'%'},
+  {id:'q_stock',t:'number',l:'库存大概多少天周转一次',u:'天'}
+ ]}
+];
+
+/* ==================== 渲染 ==================== */
+const form=document.getElementById('form');
+const A={"name":"董小锅","city":"广州","category":"面馆","stores":"1","rev":"2.8","staff":"3","rent":"0.5","foodcost":"45","cash":"3"};
+SECTIONS.forEach((sec,si)=>{
+ const d=document.createElement('div');d.className='card';
+ let h='<h2><span class="no">'+(si+1)+'</span>'+sec.t+'</h2><p class="sub">'+sec.s+'</p>';
+ sec.qs.forEach(q=>{
+  h+='<div class="q"><label>'+q.l+(q.id==='name'||q.id==='rev'?' <span class="req">*</span>':'')+(q.u?' <span class="u">('+q.u+')</span>':'')+'</label>';
+  if(q.t==='text') h+='<input type="text" data-id="'+q.id+'" value="'+(A[q.id]||'')+'" placeholder="请填写">';
+  else if(q.t==='number') h+='<input type="number" data-id="'+q.id+'" value="'+(A[q.id]||'')+'" placeholder="填大概数字即可" step="any">';
+  else{ h+='<div class="opts">';q.o.forEach(op=>{const val=Array.isArray(op)?op[0]:op;h+='<div class="opt'+(A[q.id]===val?' on':'')+'" data-id="'+q.id+'" data-val="'+val+'">'+val+'</div>';});h+='</div>'; }
+  h+='</div>';
+ });
+ d.innerHTML=h;form.appendChild(d);
+});
+form.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');if(!o)return;
+ const id=o.dataset.id;
+ document.querySelectorAll('.opt[data-id="'+id+'"]').forEach(x=>x.classList.remove('on'));
+ o.classList.add('on');A[id]=o.dataset.val;updateProg();
+});
+form.addEventListener('input',e=>{if(e.target.dataset.id){A[e.target.dataset.id]=e.target.value;updateProg();}});
+function updateProg(){
+ const total=SECTIONS.reduce((s,x)=>s+x.qs.length,0);
+ const n=Object.keys(A).filter(k=>A[k]!==''&&A[k]!=null).length;
+ document.getElementById('prog').style.width=Math.min(100,Math.round(n/total*100))+'%';
+ document.getElementById('foot').textContent='已填 '+n+' / '+total+' 项';
+}
+function v(id){return parseFloat(A[id]);}
+function avg(){const a=[...arguments];return Math.round(a.reduce((x,y)=>x+y,0)/a.length);}
+function pingxiao(){const r=v('rev'),s=v('size');if(isNaN(r)||isNaN(s)||!s)return 5;const x=r*10000/s;return x<800?3:x<1500?5:x<2500?7:9;}
+function renxiao(){const r=v('rev'),p=v('staff');if(isNaN(r)||isNaN(p)||!p)return 5;const x=r*10000/p;return x<10000?3:x<20000?6:x<30000?8:9;}
+function stores(){const n=v('stores');return isNaN(n)?1:n;}
+
+/* 数字题 → 1-10 分映射（越高分越好） */
+const N={
+ years:x=>x>=5?7:x>=3?7:x>=1?6:x>=0.5?4:2,
+ boss_hours:x=>x>=8?7:x>=6?6:x>=4?5:x>=2?3:2,
+ foodcost:x=>x<=25?9:x<=35?7:x<=45?5:2,
+ cash:x=>x>=6?9:x>=3?7:x>=1?4:2,
+ waste:x=>x<=3?9:x<=6?7:x<=10?4:2,
+ supplier:x=>x>=10?9:x>=5?7:x>=0?6:x>=-5?4:2,
+ q_trend:x=>x>=20?9:x>=10?8:x>=0?7:x>=-10?5:x>=-20?3:2,
+ q_freq:x=>x>=8?9:x>=4?7:x>=2?5:3,
+ q_channel:x=>x<=20?8:x<=40?7:x<=60?5:3,
+ q_compete:x=>x<=-1?8:x===0?6:x<=2?4:2,
+ q_pricev:x=>x>=-5&&x<=10?7:x<-5?5:x<=20?6:4,
+ q_product_top3:x=>x<=30?5:x<=60?8:x<=80?6:4,
+ q_rentpct:x=>x<=10?9:x<=15?7:x<=20?5:2,
+ q_brand:x=>x>=50?8:x>=30?7:x>=15?5:3,
+ q_memberact:x=>x>=50?8:x>=30?7:x>=15?5:3,
+ q_contact:x=>x>=50?8:x>=30?7:x>=10?5:3,
+ q_wom:x=>x>=4.7?9:x>=4.4?7:x>=4?5:3,
+ q_newcustomer:x=>x>=40?9:x>=20?7:x>=10?5:3,
+ q_referral:x=>x>=10?9:x>=5?7:x>=2?5:3,
+ q_return:x=>x>=50?9:x>=30?7:x>=15?5:3,
+ q_memberprog:x=>x>=40?8:x>=25?7:x>=10?5:3,
+ q_data:x=>x>=30?9:x>=15?7:x>=5?5:2,
+ q_ads:x=>x>=3?9:x>=2?7:x>=1?5:3,
+ q_payback:x=>x>=100?9:x>=70?7:x>=40?5:3,
+ q_stock:x=>x<=3?9:x<=7?7:x<=15?5:3
+};
+function s(id){
+ const raw=v(id);
+ if(N[id])return isNaN(raw)?5:N[id](raw);
+ for(const sec of SECTIONS)for(const q of sec.qs)
+  if(q.id===id&&q.t==='choice'){const f=q.o.find(o=>Array.isArray(o)&&o[0]===A[id]);return f?f[1]:5;}
+ return 5;
+}
+
+/* ==================== 53 项评分映射 ==================== */
+const SCORERS={
+ 'law-0':()=>s('q_trend'),'law-1':()=>avg(s('q_trend'),s('q_freq')),'law-2':()=>s('q_freq'),
+ 'law-3':()=>s('q_pricev'),'law-4':()=>s('q_channel'),'law-5':()=>s('q_compete'),
+ 'law-6':()=>s('q_channel'),'law-7':()=>avg(s('q_product_top3'),s('q_trend')),'law-8':()=>avg(s('q_trend'),s('q_compete')),
+ 'structure-0':()=>s('q_product_top3'),'structure-1':()=>s('foodcost'),'structure-2':()=>s('q_pricev'),
+ 'structure-3':()=>avg(pingxiao(),renxiao(),s('q_rentpct')),'structure-4':()=>pingxiao(),'structure-5':()=>renxiao(),
+ 'structure-6':()=>s('q_rentpct'),'structure-7':()=>s('foodcost'),'structure-8':()=>s('waste'),
+ 'structure-9':()=>stores()<=1?8:6,'structure-10':()=>s('supplier'),
+ 'stock-0':()=>s('q_brand'),'stock-1':()=>s('q_product_top3'),'stock-2':()=>avg(s('years'),pingxiao()),
+ 'stock-3':()=>s('q_memberact'),'stock-4':()=>s('q_contact'),'stock-5':()=>s('supplier'),
+ 'stock-6':()=>s('boss_hours'),'stock-7':()=>s('years'),'stock-8':()=>s('q_channel'),'stock-9':()=>s('q_wom'),
+ 'loop-0':()=>s('q_channel'),'loop-1':()=>avg(s('q_channel'),s('q_freq')),
+ 'loop-2':()=>avg(s('q_return'),s('q_product_top3')),'loop-3':()=>s('q_pricev'),'loop-4':()=>s('q_return'),
+ 'loop-5':()=>s('q_return'),'loop-6':()=>s('q_memberprog'),'loop-7':()=>s('q_memberact'),
+ 'loop-8':()=>s('q_referral'),'loop-9':()=>s('q_wom'),'loop-10':()=>s('q_contact'),
+ 'loop-11':()=>s('q_ads'),'loop-12':()=>s('q_data'),
+ 'time-0':()=>s('q_payback'),'time-1':()=>s('cash'),'time-2':()=>s('q_stock'),'time-3':()=>s('supplier'),
+ 'time-4':()=>s('years'),'time-5':()=>avg(s('q_trend'),s('q_product_top3')),'time-6':()=>s('years'),
+ 'time-7':()=>avg(s('q_brand'),s('years')),'time-8':()=>stores()<=1?7:(stores()<=3?7:5),
+ 'time-9':()=>avg(s('q_payback'),s('cash'))
+};
+function calcScores(){const o={};for(const k in SCORERS)o[k]=SCORERS[k]();return o;}
+
+/* ==================== 导出 ==================== */
+function radarRow(){
+ const rev=A.rev?('月营业额'+A.rev+'万'):'';
+ const staff=A.staff?('/'+A.staff+'人'):'';
+ return [A.name||'',A.city||'',A.district||'',A.category||'',A.stores||'',A.price||'',
+  rev+staff, (A.q_wom?('点评'+A.q_wom+'分'):''), (A.q_channel?('外卖'+A.q_channel+'%'):''),
+  (A.members?('会员'+A.members+'人/活跃'+(A.active||'?')):''), (A.q_wom?('点评'+A.q_wom+'分'):''),
+  '', '', (A.q_data?('看数据'+(A.q_data||0)+'分钟/天'):''), '',
+  '来源:信息收集表', '待体检', new Date().toISOString().slice(0,10),
+  '安排15分钟免费体检', '否', '否', '否', '待判断', ''];
+}
+function payload(){const scores=calcScores();return {company:(A.name||'未命名门店'),cdate:new Date().toISOString().slice(0,10),dLevel:2,scores:scores,answers:Object.assign({},A),radarRow:radarRow()};}
+function show(t){const o=document.getElementById('out');o.style.display='block';o.textContent=t;o.scrollIntoView({behavior:'smooth'});}
+function toCsv(){
+ const head='门店名称,城市,社区/商圈,品类,门店数量,客单价,大致营业情况,美团点评情况,外卖情况,会员情况,抖音小红书情况,初步判断的问题,五元问题,数字化问题,老板联系方式,来源,当前阶段,最近一次沟通,下一步动作,是否完成免费体检,是否付费,是否形成案例,是否存在合作机会,评分';
+ return head+'\n'+radarRow().map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')+'\n';
+}
+function download(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+document.getElementById('btnReport').onclick=()=>{
+ if(!A.name){alert('请先填写门店名称');return;}
+ const p=payload();
+ const txt='【五元经营体检·信息收集】\n'+
+  '门店：'+p.company+'｜'+'城市：'+(A.city||'-')+'｜品类：'+(A.category||'-')+'｜门店数：'+(A.stores||'-')+'\n'+
+  '关键数字：月营业额'+(A.rev||'?')+'万 / '+(A.staff||'?')+'人 / 房租'+(A.rent||'?')+'万 / 食材'+(A.foodcost||'?')+'% / 会员'+(A.members||'?')+'\n'+
+  '自评：同比'+(A.q_trend||'?')+'% / 复购'+(A.q_return||'?')+'% / 回本'+(A.q_payback||'?')+'% / 现金流'+(A.cash||'?')+'月\n\n'+
+  '【诊断分数·顾问可直接导入】\n'+JSON.stringify({company:p.company,cdate:p.cdate,dLevel:2,scores:p.scores});
+ show(txt);
+};
+document.getElementById('btnCsv').onclick=()=>{if(!A.name){alert('请先填写门店名称');return;}download((A.name||'门店')+'·经营信息.csv',toCsv(),'text/csv;charset=utf-8');};
+document.getElementById('btnJson').onclick=()=>{if(!A.name){alert('请先填写门店名称');return;}download((A.name||'门店')+'·五元数据.json',JSON.stringify(payload(),null,2),'application/json');};
+document.getElementById('btnSave').onclick=()=>{localStorage.setItem('fnb_collect',JSON.stringify(A));alert('草稿已保存在本机');};
+document.getElementById('btnLoad').onclick=()=>{
+ const d=localStorage.getItem('fnb_collect');if(!d){alert('没有草稿');return;}
+ const o=JSON.parse(d);for(const k in o){A[k]=o[k];
+  const el=document.querySelector('[data-id="'+k+'"]');
+  if(el){if(el.classList.contains('opt')){document.querySelectorAll('.opt[data-id="'+k+'"]').forEach(x=>x.classList.remove('on'));const m=[...document.querySelectorAll('.opt[data-id="'+k+'"]')].find(x=>x.dataset.val===o[k]);if(m)m.classList.add('on');}else el.value=o[k];}}
+ updateProg();alert('草稿已载入');
+};
+updateProg();
+</script>
+</body>
+</html>
