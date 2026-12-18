@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商业五元经营诊断系统 2.3 · 商业五元生成论 × 餐饮数字化</title>
+<style>
+  :root{
+    --bg:#eef2f9; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --card:#ffffff;
+    --brand:#1e3a8a; --brand2:#2563eb; --accent:#dc2626;
+    --c-law:#2563eb; --c-structure:#0891b2; --c-stock:#d97706; --c-loop:#dc2626; --c-time:#7c3aed;
+    --s-sick:#991b1b; --s-high:#ea580c; --s-sub:#ca8a04; --s-ok:#16a34a; --s-strong:#0f766e;
+    --shadow:0 6px 22px rgba(15,23,42,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1440px;margin:0 auto;padding:0 22px 60px}
+
+  /* 顶部 */
+  .topbar{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 62%,#1d4ed8 100%);color:#fff;padding:26px 0 30px;position:relative;overflow:hidden}
+  .topbar:after{content:"";position:absolute;right:-60px;top:-70px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.06)}
+  .topbar .wrap{position:relative;z-index:1}
+  .eyebrow{font-size:12px;letter-spacing:2px;color:#93c5fd;font-weight:600;margin-bottom:6px}
+  h1{font-size:27px;font-weight:800;letter-spacing:.5px;margin-bottom:10px}
+  .formula{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+  .formula .eq{color:#bfdbfe;font-weight:400}
+  .formula .op{color:#fbbf24;font-weight:800}
+  .subtitle{color:#cbd5e1;font-size:13px;margin-top:10px}
+
+  /* 工具条 */
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;box-shadow:var(--shadow)}
+  .toolbar .field{display:flex;flex-direction:column;gap:4px;min-width:150px}
+  .toolbar label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+  .toolbar input{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px;background:#fbfcfe;color:var(--ink)}
+  .toolbar input:focus{outline:2px solid #93c5fd;border-color:var(--brand2)}
+.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px;background:#fbfcfe;color:var(--ink)}
+.toolbar.field.wide{min-width:230px;flex:1}
+.evidence{padding:10px 18px;background:#fffbeb;border-bottom:1px solid #fde68a;font-size:12px;color:#92400e;line-height:1.6}
+.evidence b{color:#b45309}
+.ind.unrated{opacity:.55}
+.ind.unrated.num{border-style:dashed;color:var(--muted)}
+.unrated-tag{font-size:10px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;padding:1px 6px;margin-left:6px;font-weight:700}
+  .task-fields{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:10px;padding:12px 13px;border-top:1px dashed var(--line);background:#fbfcfe}
+  .task-fields label{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.5px;display:block;margin-bottom:4px}
+  .task-fields input,.task-fields textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;font-family:inherit;background:#fff;color:var(--ink);resize:vertical}
+  .task-fields input:focus,.task-fields textarea:focus{outline:2px solid #93c5fd;border-color:var(--brand2)}
+  .spacer{flex:1}
+  .btn{border:0;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn-primary{background:var(--brand2);color:#fff}
+  .btn-primary:hover{background:#1d4ed8}
+  .btn-ghost{background:#f1f5f9;color:#334155;border:1px solid var(--line)}
+  .btn-ghost:hover{background:#e2e8f0}
+  .btn-warn{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+  .btn-warn:hover{background:#ffedd5}
+
+  /* 布局 */
+  .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .panel-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .panel-h h2{font-size:16px;font-weight:800}
+  .panel-h .hint{font-size:11px;color:var(--muted)}
+
+  /* 录入区 */
+  .yuan{border-bottom:1px solid var(--line)}
+  .yuan:last-child{border-bottom:0}
+  .yuan-head{display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;user-select:none;background:#fbfcfe}
+  .yuan-head:hover{background:#f8fafc}
+  .dot{width:12px;height:12px;border-radius:4px;flex:none}
+  .yuan-name{font-weight:800;font-size:15px}
+  .yuan-core{font-size:11px;color:var(--muted)}
+  .yuan-score{margin-left:auto;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+  .badge{font-size:11px;padding:2px 9px;border-radius:20px;color:#fff;font-weight:700;white-space:nowrap}
+  .chev{color:var(--muted);font-size:12px;transition:.2s}
+  .yuan.open .chev{transform:rotate(90deg)}
+  .yuan-body{display:none;padding:2px 18px 14px}
+  .yuan.open .yuan-body{display:block}
+  .ind{display:grid;grid-template-columns:1fr 118px 46px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef2f7}
+  .ind:last-child{border-bottom:0}
+  .ind-name{font-size:13px;font-weight:600}
+  .ind-q{font-size:11px;color:var(--muted)}
+  .ind-w{font-size:10px;color:var(--brand2);background:#eff6ff;border-radius:5px;padding:1px 6px;margin-left:6px;font-weight:700}
+  input[type=range]{width:100%;accent-color:var(--brand2);cursor:pointer}
+  .num{width:46px;text-align:center;border:1px solid var(--line);border-radius:7px;padding:5px 0;font-weight:800;font-variant-numeric:tabular-nums}
+  .num:focus{outline:2px solid #93c5fd}
+  .legend{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;background:#fbfcfe;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .legend span{padding:2px 8px;border-radius:5px;color:#fff;font-weight:700}
+
+  /* 结果区 */
+  .result-panel{position:sticky;top:16px}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}
+  .sc{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;background:linear-gradient(180deg,#fff,#fbfcfe)}
+  .sc .lab{font-size:11px;color:var(--muted);font-weight:700}
+  .sc .val{font-size:34px;font-weight:900;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.1;margin:4px 0}
+  .sc .unit{font-size:13px;color:var(--muted);font-weight:600}
+  .sc .st{display:inline-block;font-size:11px;color:#fff;border-radius:20px;padding:2px 10px;font-weight:700;margin-top:4px}
+  .sc .sub{font-size:11px;color:var(--muted);margin-top:4px}
+
+  .radar-wrap{padding:6px 18px 16px;text-align:center}
+  .radar-wrap svg{max-width:100%;height:auto}
+  .radar-cap{font-size:11px;color:var(--muted);margin-top:-6px}
+
+  .block{padding:16px 20px;border-top:1px solid var(--line)}
+  .block h3{font-size:13px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .block h3 .idx{width:20px;height:20px;border-radius:6px;background:var(--brand);color:#fff;font-size:11px;display:grid;place-items:center}
+
+  .rank-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .rank-row .nm{width:42px;font-weight:700;font-size:12px;flex:none}
+  .bar-track{flex:1;height:9px;background:#eef2f7;border-radius:6px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px;transition:width .35s}
+  .rank-row .v{width:30px;text-align:right;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
+  .rank-row .drag{width:52px;text-align:right;font-size:10px;color:var(--muted)}
+
+  .contra{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ccard{border:1px solid var(--line);border-radius:11px;padding:11px}
+  .ccard.primary{border-color:#fecaca;background:#fef2f2}
+  .ccard.secondary{border-color:#fed7aa;background:#fff7ed}
+  .ccard .t{font-size:11px;font-weight:800;color:var(--muted)}
+  .ccard .m{font-size:17px;font-weight:900;margin:2px 0}
+  .ccard .d{font-size:11px;color:#7f1d1d;line-height:1.5}
+  .focus{margin-top:10px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;border-radius:11px;padding:12px 14px;font-size:13px;font-weight:700}
+  .focus small{display:block;color:#bfdbfe;font-weight:600;font-size:11px;margin-bottom:3px}
+  .mismatch{margin-top:9px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px;font-size:12px;color:#7f1d1d;line-height:1.5}
+  .mismatch .mk{display:inline-block;font-size:10px;font-weight:800;background:#b91c1c;color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+  .check-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .check-row select{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-family:inherit;background:#fff}
+  .chk-verdict{margin-top:9px;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;border:1px solid}
+  .chk-verdict.ok{background:#f0fdf4;border-color:#bbf7d0;color:#166534}
+  .chk-verdict.bad{background:#fef2f2;border-color:#fca5a5;color:#991b1b;border-width:2px;font-weight:700}
+  .chk-verdict.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .chk-verdict.wait{background:#f8fafc;border-color:var(--line);color:var(--muted)}
+  .chk-verdict .vtag{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:5px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+  .chk-verdict.ok .vtag{background:#16a34a}
+  .chk-verdict.bad .vtag{background:#b91c1c}
+  .chk-verdict.warn .vtag{background:#d97706}
+  .chk-verdict.wait .vtag{background:#64748b}
+  .ev-demo-tag{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+
+  .cat{padding:11px 13px;border-radius:10px;border-left:5px solid var(--accent);background:#fef2f2;font-size:12px}
+  .cat b{font-size:14px}
+  .cat p{margin-top:4px;color:#7f1d1d}
+
+  /* 通用区块 */
+  .section{margin-top:20px}
+  .section .panel-h h2{display:flex;align-items:center;gap:9px}
+  .pill{font-size:11px;font-weight:700;color:#fff;background:var(--brand2);border-radius:20px;padding:2px 10px}
+  .pad{padding:18px 20px}
+
+  .dscale{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .dcard{border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:.15s;background:#fbfcfe}
+  .dcard:hover{border-color:var(--brand2)}
+  .dcard .lv{font-size:15px;font-weight:900;color:var(--brand2)}
+  .dcard .nm{font-size:11px;font-weight:700}
+  .dcard .ds{font-size:10px;color:var(--muted);margin-top:2px}
+  .dcard.active{border-color:var(--brand2);background:#eff6ff;box-shadow:inset 0 0 0 1px var(--brand2)}
+  .dmsg{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:10px 13px;font-size:12px;color:#92400e;line-height:1.6}
+
+  /* 工具匹配 */
+  .toolbar-mini{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:#475569;background:#f8fafc}
+
+  /* 评分锚点入口 + 手册 */
+  .anchor-btn{margin-left:6px;font-size:10px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:1px 7px;cursor:pointer;font-weight:700;white-space:nowrap}
+  .anchor-btn:hover{background:#dbeafe}
+  /* 2.3 锚点提示：指标卡下可展开，纯展示、不新增输入、不计分 */
+  .anchor-note{margin-top:5px;font-size:10px;line-height:1.5}
+  .anchor-note summary{cursor:pointer;font-weight:800;color:#1d4ed8;list-style:pointer}
+  .anchor-note.value summary{color:#0891b2}
+  .anchor-note.interest summary{color:#d97706}
+  .anchor-note.trust summary{color:#7c3aed}
+  .anchor-note.caliber summary{color:#b45309}
+  .anchor-note .nb{margin-top:3px;padding:6px 8px;background:#f8fafc;border:1px solid var(--line);border-radius:6px;color:#475569}
+  .anchor-note .nb b{color:#0f172a}
+  .modal-mask{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99;padding:24px}
+  .modal-mask.show{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:1200px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden;margin:auto}
+  .modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .modal-head h2{font-size:17px;font-weight:800}
+  .modal-head .sub{font-size:11px;color:var(--muted);flex:1;min-width:200px}
+  .guide-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);background:#fbfcfe}
+  .gtab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;cursor:pointer;color:#475569}
+  .gtab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .guide-search{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;min-width:200px}
+  .guide-search:focus{outline:2px solid #93c5fd}
+  .modal-body{overflow:auto;padding:6px 20px 20px}
+  .guide-note{font-size:11px;color:var(--muted);margin:12px 0 4px}
+  .ggroup{margin-top:14px}
+  .ggroup h4{font-size:13px;font-weight:800;padding:8px 10px;border-radius:8px;color:#fff;display:flex;align-items:center;gap:8px}
+  .gtable{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px;table-layout:fixed}
+  .gtable th,.gtable td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:left}
+  .gtable th{background:#f8fafc;font-size:10px;font-weight:800;color:#475569}
+  .gtable th.h1{width:13%} .gtable th.h2{width:15%}
+  .gtable .gm{font-weight:800;color:#0f172a;font-size:12px}
+  .gtable .gq{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:2px}
+  .gtable td.lv{position:relative}
+  .gtable td.lv.cur{outline:2px solid var(--brand2);outline-offset:-2px;background:#eff6ff;font-weight:700}
+  .gtable td.lv .dotmark{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .gtable tr.hit td.gm{background:#fffbeb}
+  .xbtn{border:0;background:#f1f5f9;border-radius:8px;width:32px;height:32px;font-size:18px;cursor:pointer;color:#475569}
+  .xbtn:hover{background:#e2e8f0}
+  .gempty{text-align:center;color:var(--muted);padding:30px;font-size:13px}
+
+  /* 打印：体检报告 */
+  .snap-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.snap-bar input{flex:1;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:14px}
+.snap-bar select{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;max-width:260px}
+.snap-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.snap-item{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;background:#fbfcfe}
+.snap-item button{border:0;background:#eef2ff;color:#1d4ed8;border-radius:6px;padding:2px 8px;cursor:pointer;font-size:12px;margin-left:6px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px}
+.cmp-table th,.cmp-table td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.delta-up{color:#16a34a;font-weight:700}.delta-down{color:#dc2626;font-weight:700}.delta-flat{color:var(--muted)}
+.tool-status{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin-right:6px}
+.tool-status.go{background:#dcfce7;color:#166534}.tool-status.pilot{background:#fef9c3;color:#854d0e}.tool-status.defer{background:#fee2e2;color:#991b1b}
+.print-head{display:none}
+  @media (max-width:1000px){.task-fields{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.result-panel{position:static}.dscale{grid-template-columns:repeat(3,1fr)}.roadmap{grid-template-columns:1fr}.defs{grid-template-columns:repeat(2,1fr)}.task-body{grid-template-columns:1fr}.seg{border-right:0;border-bottom:1px solid var(--line)}}
+  @media print{
+    body{background:#fff;font-size:12px}
+    .topbar{display:none !important}
+    .no-print{display:none !important}
+    .toolbar,.input-panel,.legend{display:none !important}
+    .wrap{padding:0;max-width:none}
+    .grid{display:block}
+    .result-panel{position:static}
+    .panel,.block,.ccard,.sc{border-color:#cbd5e1}
+    .print-head{display:block;margin-bottom:14px}
+    .section{margin-top:12px}
+    .result-panel,.panel,.section{break-inside:auto}
+    .block,.ccard,.sc,.task,.phase,.defc,.gtable tr{break-inside:avoid}
+    /* 打印评分手册：只输出手册本身 */
+    body.print-guide .topbar,body.print-guide .wrap{display:none !important}
+    body.print-guide .modal-mask{display:block !important;position:static;background:#fff;padding:0}
+    body.print-guide .modal{box-shadow:none;max-height:none;max-width:none;border:0;border-radius:0}
+    body.print-guide .guide-search,body.print-guide .xbtn,body.print-guide .modal-head .btn,body.print-guide .guide-tabs{display:none !important}
+    body.print-guide .modal-body{overflow:visible;padding:0}
+    body.print-guide .ggroup{break-inside:avoid}
+    .gtable{font-size:9px} .gtable th,.gtable td{padding:4px 5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="eyebrow">商业五元生成论 × 餐饮数字化</div>
+    <h1>商业五元经营诊断系统 <span style="font-size:16px;font-weight:600;color:#93c5fd">2.3</span></h1>
+    <div class="formula">
+ <span>健康度 H</span><span class="eq">= Π 元分</span><span class="op">^权重</span>
+<span class="eq">（规律·结构·存量·回路·时间，加权几何分 0–10）</span>
+    </div>
+    <div class="formula" style="margin-top:8px;background:rgba(255,255,255,.06)">
+      <span class="eq">第二层</span>
+      <span>主要矛盾 = 补到 7 分时健康度提升最大者（修复杠杆最大）</span>
+    </div>
+    <div class="subtitle">第一层几何健康度定“病有多重”，第二层按修复杠杆定“先治哪里”。录入 53 项指标，自动生成反事实推演、战略任务与资源配置。未评项暂按 5 分预览，结论区会标注完成度。</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="print-head">
+    <h1 style="color:#0f172a;font-size:22px">餐饮经营数字化体检报告</h1>
+    <div id="printMeta" style="color:#475569;font-size:12px;margin-top:4px"></div>
+  </div>
+
+  <div class="toolbar no-print">
+    <div class="field">
+      <label>企业名称</label>
+      <input id="company" placeholder="如：某社区餐饮品牌（某店）" value="">
+    </div>
+ <div class="field">
+<label>诊断日期</label>
+<input id="cdate" type="date">
+</div>
+<div class="field">
+<label>评分人</label>
+<input id="scorer" placeholder="如：Marko">
+</div>
+<div class="field wide">
+<label>数据来源 / 依据说明</label>
+<input id="source" placeholder="如：门店近3个月经营报表 + 访谈">
+</div>
+<div class="field" style="min-width:100px">
+<label>置信度</label>
+<select id="confidence">
+<option value="高">高</option>
+<option value="中" selected>中</option>
+<option value="低">低</option>
+</select>
+</div>
+    <div class="spacer"></div>
+    <button class="btn btn-warn" id="btnCase">载入鲜芋仙案例</button>
+    <button class="btn btn-ghost" id="btnGuide">评分标准手册</button>
+    <button class="btn btn-ghost" id="btnReset">重置为未评</button>
+    <button class="btn btn-ghost" id="btnDl">下载报告</button>
+<button class="btn btn-ghost" id="btnExport">导出数据 JSON</button>
+<label class="btn btn-ghost" for="importFile" style="display:inline-flex;align-items:center">导入数据</label>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none">
+    <button class="btn btn-primary" id="btnPrint">打印 / 存 PDF</button>
+  </div>
+
+  <div class="grid">
+    <!-- 录入 -->
+    <section class="panel input-panel">
+      <div class="panel-h">
+        <h2>评分录入</h2>
+        <span class="hint" id="completeHint">每项 1–10 分 · 未评暂按 5 分预览</span>
+      </div>
+      <div class="legend">
+        状态：
+        <span style="background:var(--s-sick)">1–2 病变</span>
+        <span style="background:var(--s-high)">3–4 高风险</span>
+        <span style="background:var(--s-sub)">5–6 亚健康</span>
+        <span style="background:var(--s-ok)">7–8 健康</span>
+        <span style="background:var(--s-strong)">9–10 强势</span>
+      </div>
+      <div id="yuanList"></div>
+    </section>
+
+    <!-- 结果 -->
+    <aside class="panel result-panel">
+ <div class="panel-h">
+<h2>诊断结果</h2>
+<span class="hint" id="catTag">—</span>
+</div>
+<div class="evidence" id="evidenceBar">—</div>
+
+      <div class="scores">
+        <div class="sc">
+          <div class="lab">加权诊断分</div>
+          <div class="val" id="wScore">—</div>
+          <div class="unit">/ 10 分</div>
+          <div><span class="st" id="wState">—</span></div>
+          <div class="sub" id="wSub">Σ 五元得分 × 权重</div>
+        </div>
+        <div class="sc">
+          <div class="lab">系统健康度 H</div>
+          <div class="val" id="hScore">—</div>
+          <div class="unit">% · 加权几何健康度</div>
+          <div><span class="st" id="hState">—</span></div>
+          <div class="sub" id="hSub">—</div>
+        </div>
+      </div>
+
+      <div class="radar-wrap">
+        <svg id="radar" viewBox="0 0 420 360" role="img" aria-label="五元雷达图"></svg>
+        <div class="radar-cap">五元健康雷达 · 面积越小、越偏，说明系统越脆弱</div>
+      </div>
+
+      <div class="block">
+        <h3><span class="idx">1</span>五元得分与修复杠杆</h3>
+        <div id="rankList"></div>
+      </div>
+
+      <div class="block">
+        <h3><span class="idx">2</span>反事实推演 · 先治哪里</h3>
+        <div id="counterList"></div>
+        <div class="focus" style="background:linear-gradient(135deg,#7c2d12,#b91c1c)"><small>错序警示</small><span id="misorderTxt">—</span></div>
+      </div>
+
+      <div class="block">
+        <h3><span class="idx">3</span>主要矛盾识别器</h3>
+        <div class="contra">
+          <div class="ccard primary">
+            <div class="t">① 第一主要矛盾（杠杆最大）</div>
+            <div class="m" id="c1m">—</div>
+            <div class="d" id="c1d">—</div>
+          </div>
+          <div class="ccard secondary">
+            <div class="t">② 第二主要矛盾</div>
+            <div class="m" id="c2m">—</div>
+            <div class="d" id="c2d">—</div>
+          </div>
+        </div>
+        <div class="focus"><small>③ 当前最应该解决的问题</small><span id="focusTxt">—</span></div>
+        <div class="mismatch"><span class="mk">结构性错配</span><span id="mismatchTxt">—</span></div>
+      </div>
+
+      <div class="block" id="checkBlock">
+        <h3><span class="idx">✓</span>主要矛盾校验 · 生意本质</h3>
+        <div class="ind-q" style="line-height:1.6;margin-bottom:8px">这门生意真正靠什么成立？（对成败影响最大、影响面最广的单一要素或极少组合）</div>
+        <div class="check-row">
+          <label for="checkChoice" style="font-size:12px;font-weight:800">① 结构化选择：</label>
+          <select id="checkChoice" aria-label="选择生意根基所属元">
+            <option value="">— 请选择 —</option>
+            <option value="law">规律（做的事情对不对）</option>
+            <option value="structure">结构（生意怎么赚钱）</option>
+            <option value="stock">存量（手里有什么牌）</option>
+            <option value="loop">回路（钱能否持续回来）</option>
+            <option value="time">时间（能否活到结果）</option>
+            <option value="other">其他（不在五元内）</option>
+          </select>
+          <span class="hint" style="font-size:11px">选择将与系统识别的第一主要矛盾自动比对</span>
+        </div>
+        <textarea id="checkText" class="tf-input" rows="3" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;font-family:inherit;resize:vertical" placeholder="② 自由文本补充：说明你判断的成立根基与理由"></textarea>
+        <div id="checkCompare" class="chk-verdict wait" style="margin-top:9px">—</div>
+      </div>
+
+      <div class="block">
+        <h3><span class="idx">4</span>诊断分类</h3>
+        <div class="cat" id="catBox"><b>—</b><p>—</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 行业先验 L0 + 证据层 L3 + 信任触发（评分前） -->
+  <section class="section panel" id="prePanel">
+    <div class="panel-h" style="cursor:pointer" onclick="togglePre(this)">
+      <h2>L0 行业先验 · 社区餐饮 <span class="pill" id="priorPill">先验可修正</span></h2>
+      <span class="hint">评分前先看行业基准画像，再评企业 · 点击折叠/展开 <span class="chev" style="display:inline">▶</span></span>
+    </div>
+    <div class="pad pre-body">
+      <div class="dmsg" style="margin-top:0;background:#eff6ff;border-color:#bfdbfe;color:#1e40af">
+        <b>先验，可被企业实际修正，不是教条。</b>先给行业基准画像，再逐条标注本企业实际「符合 / 偏离（注明）」；偏离项在报告中单列，提示评分时修正参照系。此层不计分。
+      </div>
+      <div id="priorList"></div>
+    </div>
+  </section>
+
+  <section class="section panel" id="trustPanel">
+    <div class="panel-h">
+      <h2>L2 信任条件触发 <span class="pill" id="trustPill">未评估</span></h2>
+      <span class="hint">先勾选条件，命中 ≥2 项才展开信任模型</span>
+    </div>
+    <div class="pad">
+      <div id="trustConds" class="toolbar-mini"></div>
+      <div id="trustBody"></div>
+    </div>
+  </section>
+
+  <section class="section panel" id="evidencePanel">
+    <div class="panel-h">
+      <h2>L3 证据层 <span class="pill" id="evPill">完备度 0/0</span><span class="pill ev-demo-tag" id="evDemoTag" style="display:none">演示填充</span></h2>
+      <span class="hint">每项三态：有数据 / 无数据（确认没有）/ 待核实（还没查）· 不计分，只作参照</span>
+    </div>
+    <div class="pad">
+      <div class="dmsg" style="margin-top:0;background:#f8fafc;border-color:#e2e8f0;color:#334155">
+        <b>与证据链合并：</b>评分人 / 数据来源 / 置信度 / 已评 x/53 见上方结果区「证据链」。本清单逐项标注数据可得性，<b>「无数据」与「待核实」严格区分</b>；两类缺口自动进入报告「数据缺口」节。完备度只作参照显示，不改置信度算法。
+        <span id="evDemoHint" style="display:none;color:#92400e"><br><b>演示填充：</b>以下三态均为演示案例默认值（标准「待核实」），非真实采集数据；正式诊断请逐项重新标注。</span>
+      </div>
+      <div id="evidenceList"></div>
+    </div>
+  </section>
+
+  <!-- 报告附加节：屏幕隐藏，打印/下载报告时显示 -->
+  <section class="section panel" id="reportExtras" style="display:none">
+    <div class="panel-h"><h2>2.3 增补分析</h2></div>
+    <div class="pad" id="reportExtrasBody"></div>
+  </section>
+
+  <!-- 成熟度 -->
+  <section class="section panel">
+    <div class="panel-h">
+      <h2>数字化成熟度 <span class="pill" id="dPill">D0</span></h2>
+      <span class="hint">不是越高越好，需匹配当前经营问题</span>
+    </div>
+    <div class="pad">
+      <div class="dscale" id="dscale"></div>
+      <div class="dmsg" id="dmsg">—</div>
+    </div>
+  </section>
+
+  <!-- 工具匹配 -->
+  <section class="section panel">
+    <div class="panel-h">
+      <h2>数字化工具匹配</h2>
+      <span class="hint">诊断之后才选工具 · 按触发优先级排序 · 随数字化成熟度 D 等级调整</span>
+    </div>
+    <div class="pad">
+      <table>
+        <thead><tr><th style="width:18%">经营问题</th><th style="width:15%">所需能力</th><th style="width:17%">技术</th><th style="width:22%">阶段建议（为什么）</th><th>触发的低分指标（命中项）</th></tr></thead>
+        <tbody id="toolBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 战略任务（五段式） -->
+  <section class="section panel">
+    <div class="panel-h">
+      <h2>战略任务 · 主要矛盾 → 第一/二/三战略任务</h2>
+      <span class="hint">强制机制：每条任务用「事实→判断→机制→后果→处方」五段式</span>
+    </div>
+    <div class="pad">
+      <div class="tasks" id="taskList"></div>
+    </div>
+  </section>
+
+  <!-- 资源配置方案 -->
+  <section class="section panel">
+    <div class="panel-h">
+      <h2>资源配置方案</h2>
+      <span class="hint">按修复杠杆排序，不是药方清单；先修第一主要矛盾，再第二，最后放大长板</span>
+    </div>
+    <div class="pad">
+      <div class="roadmap" id="roadmap"></div>
+      <div class="dmsg" style="margin-top:14px;background:#eff6ff;border-color:#bfdbfe;color:#1e40af">
+        <b>抓大放小：</b>不是所有正确的事都要现在做。先修回路（没有复购，后面全是无效动作）→ 再修结构（否则规模越大损失越大）→ 最后放大存量 → 才谈规模扩张。数字化不是目的，经营结果才是。
+      </div>
+    </div>
+  </section>
+
+  <!-- 复诊对比 -->
+<section class="section panel no-print" id="snapshotPanel">
+<div class="panel-h">
+<h2>复诊对比 · 诊断快照</h2>
+<span class="hint">同一客户保存两次以上诊断，即可看前后变化与主要矛盾是否转移</span>
+</div>
+<div class="pad">
+<div class="snap-bar">
+<input id="snapshotLabel" placeholder="快照名称（留空自动用企业名+日期）">
+<button class="btn btn-primary" id="btnSnapshot">保存当前诊断快照</button>
+<label>对比：<select id="snapA"></select></label>
+<span>→</span>
+<label><select id="snapB"></select></label>
+</div>
+<div id="snapshotList" class="snap-list"></div>
+<div id="compareBox"></div>
+</div>
+</section>
+
+<!-- 五元边界与定义 -->
+  <section class="section panel">
+    <div class="panel-h">
+      <h2>五元边界与定义（诊断学基础）</h2>
+      <span class="hint">先定边界，再谈评分——解决概念重叠，让诊断可重复</span>
+    </div>
+    <div class="pad">
+      <div class="defs" id="defList"></div>
+      <div class="dmsg" style="margin-top:14px;background:#f8fafc;border-color:#e2e8f0;color:#334155">
+        <b>最关键的一条分界：</b>存量 = 企业<b>已经积累的势能</b>（品牌、会员、供应链、组织）；回路 = 让势能<b>持续转化为结果的循环机制</b>。
+        “品牌资产”在存量，“会员复购运营得好不好”在回路。判据一句话：<b>这张牌是“已经有的”，还是“正在循环的”？</b>
+      </div>
+      <div class="dmsg" style="margin-top:10px;background:#fff7ed;border-color:#fed7aa;color:#9a3412">
+        <b>商业势能拆四分（禁止整包归存量）：</b>自身势能（品牌/渠道/内容/门店资产）→ <b>存量</b>；环境势能（趋势/时势/位置）→ <b>时间</b>（外部条件）；势能转化机制 → <b>回路</b>；撬动外部资源的杠杆 → <b>结构/回路</b>。商业势能整体是五元综合<b>结果变量</b>，势能量级无量纲、只作提醒话术，不进评分公式。
+      </div>
+    </div>
+  </section>
+
+  <div class="footnote">
+ 商业五元经营诊断系统 2.3 · 诊断算法：五元边界 → 双层评分 → 反事实推演（修复杠杆） → 主要矛盾 → 战略任务 → 资源配置 → 复诊<br>
+外部商业知识=输入材料 · 商业三性=认知操作系统 · 商业五元=诊断与生成系统<br>
+2.3评审修复：校验题改结构化选择(规律/结构/存量/回路/时间/其他)+自由文本，选择≠第一主要矛盾自动标红；鲜芋仙证据默认值标准化为「待核实」并加独立演示标记（兼容旧「待核实（演示）」数据）。<br>
+2.3更新：新增六项落地（性价比/利益分配锚点、行业先验前置层、信任条件触发、证据层三态清单、生意本质校验题），不加一级指标（仍 53）、不动权重与算法；鲜芋仙演示分数与 2.2 一致（回路 2.94、H 46.7% 量级）。<br>
+2.2更新：回路指标权重补齐100%（复购率15%→20%，复购是回路核心）；鲜芋仙演示案例回路分2.99→2.94，健康度H 46.9%→46.7%（约-0.2pt），主要矛盾仍为回路，结论不变。<br>
+免责声明：本报告基于录入评分自动生成，结论质量取决于评分依据与置信度，不构成审计或投资意见。
+  </div>
+</div>
+
+<!-- 评分标准手册 -->
+<div class="modal-mask" id="guideModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>评分标准手册 · 五档锚点</h2>
+      <span class="sub">每项指标 1–10 分的可观测判定标准；蓝框为当前分数所在档位。数值为餐饮通用参考，可按品类/商圈微调。</span>
+      <input class="guide-search" id="guideSearch" placeholder="搜索指标，如 复购率">
+      <button class="btn btn-ghost" id="btnGuidePrint">打印手册</button>
+      <button class="xbtn" onclick="closeGuide()">×</button>
+    </div>
+    <div class="guide-tabs" id="guideTabs"></div>
+    <div class="modal-body" id="guideBody"></div>
+  </div>
+</div>
+
+<script>
+/* ==================== 数据母表 ==================== */
+const YUAN = [
+  { key:'law', name:'规律', w:0.15, color:'#2563eb', core:'做的事情对不对',
+    def:'这门生意是不是顺着规律做？', q:'企业当前战略与商业共性规律、行业规律的匹配程度。',
+    boundary:'看“用没用对规律”，不是“行业景气度”。顺风≠会赢；评的是战略对规律的利用效率，而非赛道本身好不好。',
+    inds:[
+    {n:'品类趋势',w:15,q:'品类处于增长、稳定还是衰退？',tag:'品类失势'},
+    {n:'用户需求',w:15,q:'核心需求是否真实存在？',tag:'需求脱节'},
+    {n:'消费频率',w:15,q:'用户多久消费一次？',tag:'低频'},
+    {n:'价格带',w:10,q:'当前价格是否匹配消费能力？',tag:'价格错配'},
+    {n:'消费场景',w:10,q:'消费场景是否稳定？',tag:'场景不稳'},
+    {n:'竞争格局',w:10,q:'竞争是否正在恶化？',tag:'竞争恶化'},
+    {n:'渠道变化',w:10,q:'用户在哪里消费？',tag:'渠道滞后'},
+    {n:'产品趋势',w:10,q:'产品方向是否符合变化？',tag:'产品老化'},
+    {n:'区域适配',w:5,q:'当前区域是否适合这个模型？',tag:'区域不适'}
+  ]},
+  { key:'structure', name:'结构', w:0.25, color:'#0891b2', core:'生意怎么赚钱',
+    def:'企业有没有形成正确的生产关系与交易结构？', q:'内部各要素之间的连接方式与利益关系——交易结构、利益结构、权责结构、能力结构。',
+    boundary:'看“怎么连接、怎么分利”，不是“赚没赚到钱”。连而不锁是结构问题，不是运营问题。',
+    inds:[
+    {n:'产品结构',w:10,q:'引流品、利润品、爆品是否清晰？',tag:'产品结构散'},
+    {n:'毛利结构',w:10,q:'毛利是否真正覆盖经营成本？',tag:'毛利不足'},
+    {n:'客单结构',w:8,q:'客单价由什么构成？',tag:'客单偏低'},
+    {n:'门店模型',w:12,q:'单店模型是否成立？',tag:'单店模型弱'},
+    {n:'坪效',w:8,q:'空间效率是否合理？',tag:'坪效低'},
+    {n:'人效',w:8,q:'人员效率是否合理？',tag:'人效低'},
+    {n:'房租结构',w:8,q:'房租是否匹配营业额？',tag:'房租压力大'},
+    {n:'食材成本',w:10,q:'食材成本是否可控？',tag:'食材成本高'},
+    {n:'损耗',w:6,q:'损耗是否侵蚀利润？',tag:'损耗高'},
+    {n:'加盟/直营结构',w:8,q:'扩张结构是否健康？',tag:'加盟控制弱'},
+    {n:'供应链结构',w:12,q:'供应链是否形成成本/品质优势？',tag:'供应链效率低'}
+  ]},
+  { key:'stock', name:'存量', w:0.15, color:'#d97706', core:'手里有什么牌',
+    def:'企业过去积累了什么可以反复调用的资产？', q:'已经积累下来的势能——品牌、产品、门店、会员、数据、供应链、组织、经验。',
+    boundary:'存量=“已经积累的势能”，不是“让势能转化的机制”。品牌在存量；会员运营得好不好在回路。判据：这张牌是“已有的”还是“正在循环的”。',
+    inds:[
+    {n:'品牌资产',w:15,q:'用户是否形成品牌认知？',tag:'品牌资产闲置'},
+    {n:'产品资产',w:10,q:'是否拥有稳定核心产品？',tag:'核心产品弱'},
+    {n:'门店资产',w:10,q:'现有门店是否仍具价值？',tag:'门店价值未挖'},
+    {n:'会员资产',w:15,q:'是否拥有可运营的会员？',tag:'会员资产沉睡'},
+    {n:'用户数据',w:10,q:'是否掌握消费者行为数据？',tag:'数据缺失'},
+    {n:'供应链资源',w:10,q:'是否形成稳定供应资源？',tag:'供应资源弱'},
+    {n:'组织能力',w:10,q:'团队是否有复制能力？',tag:'复制能力弱'},
+    {n:'管理经验',w:5,q:'是否形成标准经验？',tag:'标准缺失'},
+    {n:'渠道资源',w:5,q:'是否拥有稳定获客渠道？',tag:'渠道单一'},
+    {n:'内容/口碑资产',w:10,q:'是否形成传播和口碑积累？',tag:'口碑薄弱'}
+  ]},
+  { key:'loop', name:'回路', w:0.30, color:'#dc2626', core:'钱能不能持续回来',
+    def:'价值能不能持续循环并自我强化？', q:'把势能持续转化为结果的循环机制——顾客回路、经营回路、组织回路、竞争力回路。',
+    boundary:'回路=“让势能转化为结果的循环机制”，不是“流量漏斗”。用户增长只是顾客回路的一环；回路要能自我强化。',
+    inds:[
+    {n:'曝光',w:5,q:'有没有稳定流量？',tag:'曝光不足'},
+    {n:'到店',w:5,q:'流量能否转化成到店？',tag:'到店转化弱'},
+    {n:'转化',w:8,q:'到店能否成交？',tag:'成交弱'},
+    {n:'客单价',w:7,q:'单次交易价值如何？',tag:'客单低'},
+    {n:'产品满意度',w:8,q:'产品能否形成复购？',tag:'满意度低'},
+    {n:'复购率',w:20,q:'用户是否回来？',tag:'复购弱'},
+    {n:'会员转化',w:8,q:'是否把消费者变成会员？',tag:'会员转化弱'},
+    {n:'会员活跃',w:7,q:'会员是否持续消费？',tag:'会员沉睡'},
+    {n:'裂变',w:5,q:'老客能否带来新客？',tag:'裂变弱'},
+    {n:'口碑',w:7,q:'消费体验是否形成正向传播？',tag:'口碑弱'},
+    {n:'私域',w:5,q:'是否拥有低成本触达能力？',tag:'私域弱'},
+    {n:'营销ROI',w:8,q:'获客投入是否产生有效回报？',tag:'ROI低'},
+    {n:'数据反馈',w:7,q:'能否持续知道哪里出了问题？',tag:'反馈缺失'}
+  ]},
+  { key:'time', name:'时间', w:0.15, color:'#7c3aed', core:'能不能活到结果',
+    def:'当前战略能不能在正确的时间窗口内完成？', q:'回本周期、现金流、生命周期、扩张节奏——能不能活到结果兑现的那一刻。',
+    boundary:'看“能不能活到结果”，不是“结果好不好”。核心是回本周期 vs 现金流承受周期的时间结构对比。',
+    inds:[
+    {n:'单店回本周期',w:15,q:'投资多久能回来？',tag:'回本慢'},
+    {n:'现金流',w:15,q:'现金能不能支撑经营？',tag:'现金流紧'},
+    {n:'库存周转',w:10,q:'资金是否被库存占用？',tag:'库存积压'},
+    {n:'应付周期',w:5,q:'供应链资金压力如何？',tag:'账期压力'},
+    {n:'新店爬坡',w:10,q:'新店多久达到稳定状态？',tag:'爬坡慢'},
+    {n:'产品生命周期',w:10,q:'核心产品还能卖多久？',tag:'产品周期短'},
+    {n:'门店生命周期',w:10,q:'门店还能持续产生价值多久？',tag:'门店老化'},
+    {n:'品牌生命周期',w:10,q:'品牌处于什么阶段？',tag:'品牌老化'},
+    {n:'扩张速度',w:5,q:'扩张速度是否超过组织承载力？',tag:'扩张过快'},
+    {n:'战略周期',w:10,q:'战略目标与实际周期是否匹配？',tag:'战略失配'}
+  ]}
+];
+
+/* 成熟度等级 */
+const DLEVELS = [
+  {lv:'D0',nm:'手工',ds:'Excel、微信、人工统计'},
+  {lv:'D1',nm:'工具化',ds:'POS、收银、会员等独立系统'},
+  {lv:'D2',nm:'数据化',ds:'数据统一、指标可视化'},
+  {lv:'D3',nm:'系统化',ds:'POS/ERP/CRM/供应链打通'},
+  {lv:'D4',nm:'自动化',ds:'异常提醒、任务自动触发'},
+  {lv:'D5',nm:'智能化',ds:'AI预测、诊断、决策、执行'}
+];
+const DMSG = {
+  D0:'当前以手工为主：先把最关键的会员数据与产品数据沉淀下来，比上复杂系统更有价值。',
+  D1:'已有独立工具但数据割裂：优先打通会员与成交数据，建立最低限度的经营看板。',
+  D2:'数据已可视化：把诊断出的主要矛盾固化为预警指标，让问题自动浮现。',
+  D3:'系统基本打通：可围绕核心经营回路做自动化任务，减少重复人工。',
+  D4:'自动化已就位：可引入 AI 做异常归因与决策辅助，聚焦复购与结构优化。',
+  D5:'智能化阶段：用 AI Agent 持续诊断—执行—复诊，形成经营操作系统闭环。'
+};
+
+/* 诊断分类 A-E */
+const CATS = {
+  law:{k:'A 类 · 规律问题',p:'市场不行 / 需求变了 / 品类衰退。解决方向：换赛道、换人群、换场景、换产品。'},
+  structure:{k:'B 类 · 结构问题',p:'有流量但不赚钱。解决方向：重构产品、价格、成本、门店、供应链和组织结构。'},
+  stock:{k:'C 类 · 存量问题',p:'有资产但没有产生价值。解决方向：激活品牌、会员、门店、供应链、数据等存量。'},
+  loop:{k:'D 类 · 回路问题',p:'有成交但没有复购。解决方向：找到断点，重新建立消费回路。'},
+  time:{k:'E 类 · 时间问题',p:'方向可能正确，但现金流撑不到结果。解决方向：降低投入、缩短回本周期、提高现金周转。'}
+};
+
+/* 工具匹配规则：指标名 -> [经营问题, 能力, 技术, 规则分类] */
+const TOOLMAP = {
+  '产品满意度':['不知道卖什么','商品分析','POS + BI','goods'],
+  '产品结构':['不知道卖什么','商品分析','POS + BI','goods'],
+  '产品趋势':['不知道卖什么','商品分析','POS + BI','goods'],
+  '产品资产':['不知道卖什么','商品分析','POS + BI','goods'],
+  '客单价':['不知道卖什么','商品分析','POS + BI','goods'],
+  '客单结构':['不知道卖什么','商品分析','POS + BI','goods'],
+  '毛利结构':['不知道赚不赚钱','利润分析','ERP + BI','profit'],
+  '房租结构':['不知道赚不赚钱','利润分析','ERP + BI','profit'],
+  '食材成本':['不知道赚不赚钱','利润分析','ERP + BI','profit'],
+  '损耗':['库存失控','库存管理','ERP','stock'],
+  '库存周转':['库存失控','库存管理','ERP','stock'],
+  '供应链结构':['采购成本高','供应链','ERP','supply'],
+  '供应链资源':['采购成本高','供应链','ERP','supply'],
+  '应付周期':['采购成本高','供应链','ERP','supply'],
+  '会员资产':['会员流失','CRM','CRM','crm'],
+  '会员转化':['会员流失','CRM','CRM','crm'],
+  '会员活跃':['会员流失','CRM','CRM','crm'],
+  '私域':['会员流失','CRM','CRM','crm'],
+  '裂变':['会员流失','CRM','CRM','crm'],
+  '复购率':['复购下降','用户分析','CRM + BI','user'],
+  '转化':['复购下降','用户分析','CRM + BI','user'],
+  '到店':['复购下降','用户分析','CRM + BI','user'],
+  '曝光':['复购下降','用户分析','CRM + BI','user'],
+  '用户数据':['数据分散','数据整合','数据库','data'],
+  '数据反馈':['数据分散','数据整合','数据库','data'],
+  '坪效':['门店效率低','门店经营','POS + BI','store'],
+  '人效':['门店效率低','门店经营','POS + BI','store'],
+  '门店模型':['门店效率低','门店经营','POS + BI','store'],
+  '门店资产':['门店效率低','门店经营','POS + BI','store'],
+  '渠道变化':['门店效率低','门店经营','POS + BI','store'],
+  '渠道资源':['门店效率低','门店经营','POS + BI','store'],
+  '口碑':['不知道哪里异常','智能预警','AI','ai'],
+  '内容/口碑资产':['不知道哪里异常','智能预警','AI','ai'],
+  '品牌资产':['不知道哪里异常','智能预警','AI','ai'],
+  '品牌生命周期':['不知道哪里异常','智能预警','AI','ai'],
+  '品类趋势':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '用户需求':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '竞争格局':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '区域适配':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '战略周期':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '扩张速度':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '消费场景':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '价格带':['不知道怎么办','决策辅助','AI Agent','agent'],
+  '消费频率':['消费频次低','用户运营','CRM + 会员体系','user'],
+'加盟/直营结构':['加盟管控弱','连锁管控','ERP + 督导巡检','franchise'],
+'营销ROI':['营销投产比低','营销分析','CRM + BI','marketing'],
+'单店回本周期':['回本周期长','投资测算','财务模型 + BI','finance'],
+'现金流':['现金流紧张','现金流管理','财务系统','finance'],
+'新店爬坡':['新店爬坡慢','开店管理','开店项目管理 + POS','opening'],
+'产品生命周期':['产品老化','商品生命周期管理','POS + BI','goods'],
+'门店生命周期':['门店老化','门店资产管理','门店经营系统','store'],
+'组织能力':['重复人工工作','自动化','Workflow','auto'],
+  '管理经验':['重复人工工作','自动化','Workflow','auto']
+};
+const TOOL_ORDER = ['goods','profit','stock','supply','crm','user','store','data','franchise','marketing','finance','opening','auto','ai','agent'];
+
+/* ==================== 五档评分锚点 ====================
+   每档为可观测的判定参考，顺序：1-2病变 / 3-4高风险 / 5-6亚健康 / 7-8健康 / 9-10强势。
+   数值区间为餐饮通用参考，具体可结合品类与商圈微调；同一指标以"最贴近描述"的一档为准。 */
+const ANCHORS = {
+  '品类趋势':['持续萎缩，门店数/需求连年下滑','明显衰退，头部品牌收缩退出','基本平稳，无增长也无崩塌','稳定增长，需求有韧性','高速增长，供给与资本持续涌入'],
+  '用户需求':['伪需求，极少人愿意付费','需求弱，需大量市场教育','需求真实但不强烈','需求清晰稳定，付费意愿强','刚性高频，用户主动搜寻'],
+  '消费频率':['年均不足 1 次','数月 1 次','每季度 1–2 次','每月 1–3 次','每周 2 次及以上'],
+  '价格带':['远超商圈承受力，转化极低','偏高，流失价格敏感客群','与客群承受力基本匹配','匹配主力客群，具备一定定价权','价格与价值感高度契合，量价齐升'],
+  '消费场景':['场景消失或极不稳定','场景萎缩，依赖偶发机会','场景存在但不稳定','场景稳定，有固定消费理由','多场景覆盖，成为生活习惯'],
+  '竞争格局':['恶性价格战，头部碾压','竞争加剧，同质化严重','竞争平稳，无剧烈变化','格局稳定，有差异化空间','蓝海格局或已形成明显壁垒'],
+  '渠道变化':['完全没跟上渠道迁移','渠道滞后，持续错失流量','渠道基本覆盖主流','紧跟主流渠道，全渠道布局','引领渠道变化，新渠道领先'],
+  '产品趋势':['方向逆势，产品严重老化','落后于品类产品趋势','勉强跟上主流','符合趋势，有稳定迭代节奏','引领产品趋势，成为标杆'],
+  '区域适配':['模型与该区域严重不适配','适配差，落地需大改','基本适配，可运营','适配良好，本地化到位','高度适配，形成区域壁垒'],
+  '产品结构':['无引流/利润/爆品划分，靠单一产品','结构混乱，爆品不突出','有基本划分但不清晰','引流/利润/爆品清晰、搭配合理','结构科学、动态迭代、抗周期'],
+  '毛利结构':['综合毛利<40%，无法覆盖成本','毛利 40%–50%，勉强维持','毛利 50%–60%，覆盖成本有余','毛利 60%–70%，健康','毛利>70% 或毛利与周转兼顾最优'],
+  '客单结构':['客单极低且构成单一','客单偏低，无连带','客单中等，结构一般','客单合理，连带率好','客单高且结构优，加购强'],
+  '门店模型':['单店亏损，模型不成立','微利，依赖特殊条件','基本保本，模型脆弱','稳定盈利，可复制','模型优秀，快速复制仍盈利'],
+  '坪效':['<3000 元/㎡/月','3000–5000 元/㎡/月','5000–8000 元/㎡/月','8000–12000 元/㎡/月','>12000 元/㎡/月'],
+  '人效':['<2 万元/人/月','2–3 万元/人/月','3–4.5 万元/人/月','4.5–6 万元/人/月','>6 万元/人/月'],
+  '房租结构':['房租占营收>30%','房租占营收 25%–30%','房租占营收 18%–25%','房租占营收 12%–18%','房租占营收<12%'],
+  '食材成本':['食材成本>45% 且失控','食材成本 40%–45%','食材成本 33%–40%','食材成本 28%–33%','食材成本<28% 且品质稳定'],
+  '损耗':['损耗>8%','损耗 5%–8%','损耗 3%–5%','损耗 1.5%–3%','损耗<1.5%'],
+  '加盟/直营结构':['加盟失控，食安与品牌风险高','管控弱，标准不统一','基本可控，仍有隐患','结构合理，管控到位','扩张与管控平衡，双向赋能'],
+  '供应链结构':['采购分散、品质不稳、无规模优势','供应链弱，采购成本高','基本稳定，可满足经营','集中采购，有成本/品质优势','自建或深度协同，形成壁垒'],
+  '品牌资产':['无认知，无记忆点','认知弱，局限于局部','有一定知名度','明确的品牌认知与偏好','强势品牌，用户自发传播'],
+  '产品资产':['无稳定核心产品','产品不稳定，经常更换','有 1–2 个相对稳定的产品','有明星单品且长期稳定','多个长青核心产品，形成护城河'],
+  '门店资产':['门店普遍亏损、位置差','多数门店价值低','部分门店优质','门店资产优质、位置佳','门店网络形成稀缺资产'],
+  '会员资产':['几乎无会员沉淀','有会员但沉睡、不可运营','有一定会员量，活跃一般','会员量大，可分层运营','高价值会员池，贡献主要营收'],
+  '用户数据':['无消费者数据','数据零散、不可用','有基础数据但未善用','数据完整、可分析','数据资产化，直接驱动决策'],
+  '供应链资源':['供应不稳定、单点依赖','资源弱、议价能力差','有稳定供应商','多元稳定、具备议价权','战略合作或自有供应，资源壁垒'],
+  '组织能力':['无复制能力，依赖人治','团队不稳，难以复制','有一定标准但执行弱','组织可复制，培训体系完善','强组织力，快速开店仍稳定'],
+  '管理经验':['无沉淀，靠个人经验','经验零散，未标准化','形成部分 SOP','标准经验体系化','知识沉淀成系统并持续迭代'],
+  '渠道资源':['渠道单一，依赖自然流量','渠道少且不稳定','有几个稳定渠道','多渠道稳定，获客多元','自有渠道强势，获客成本低'],
+  '内容/口碑资产':['无口碑积累，评价偏差','口碑平淡，无传播','有正面评价但未沉淀','口碑良好，有内容资产','强口碑，UGC 自发传播'],
+  '曝光':['几乎无曝光，等客上门','曝光极少且不稳定','有基础曝光但不足','稳定曝光，流量充足','高曝光，低成本流量'],
+  '到店':['曝光到店转化<3%','转化 3%–8%','转化 8%–15%','转化 15%–25%','转化>25%'],
+  '转化':['到店成交率<20%','成交率 20%–40%','成交率 40%–60%','成交率 60%–80%','成交率>80%'],
+  '客单价':['显著低于品类均值','低于品类均值','接近品类均值','高于品类均值','区域领先水平'],
+  '产品满意度':['差评多，NPS<0','满意度低，投诉较多','满意度一般','满意度高，复购意愿强','高满意度，NPS>50'],
+  '复购率':['<10%','10%–20%','20%–35%','35%–50%','>50%'],
+  '会员转化':['消费者转会员<5%','转化 5%–15%','转化 15%–30%','转化 30%–50%','转化>50%'],
+  '会员活跃':['会员几乎不复购','活跃率<10%','活跃率 10%–25%','活跃率 25%–45%','活跃率>45%'],
+  '裂变':['几乎无老带新','偶发裂变，无机制','有少量裂变行为','裂变机制有效，K 因子>0.2','强裂变，K 因子>0.5'],
+  '口碑':['负面口碑扩散','口碑平淡无传播','少量正面口碑','正向口碑稳定传播','口碑引爆，成为打卡点'],
+  '私域':['无私域，无触达能力','有社群但不活跃','有一定私域，触达弱','私域活跃，可低成本触达','强私域，复购主要来自私域'],
+  '营销ROI':['投产比<0.5，严重亏损','投产比 0.5–1','投产比 1–2','投产比 2–4','投产比>4'],
+  '数据反馈':['完全不知道问题在哪','靠感觉判断，无数据','有报表但基本不用','能定位大部分经营问题','数据自诊断，实时预警'],
+  '单店回本周期':['>36 个月或无法回本','24–36 个月','18–24 个月','12–18 个月','<12 个月'],
+  '现金流':['现金<1 个月，有断裂风险','现金 1–2 个月','现金 2–4 个月','现金 4–8 个月','现金>8 个月，充裕'],
+  '库存周转':['周转天数>60 天','周转 40–60 天','周转 25–40 天','周转 15–25 天','周转<15 天'],
+  '应付周期':['应付款压力极大，无账期','账期短，压力大','账期一般','账期合理，压力小','账期优，供应链支持强'],
+  '新店爬坡':['>12 个月或无法稳定','爬坡 8–12 个月','爬坡 5–8 个月','爬坡 3–5 个月','爬坡<3 个月'],
+  '产品生命周期':['核心产品<6 个月即衰退','生命周期 6–12 个月','生命周期 1–2 年','生命周期 2–4 年','生命周期>4 年长青'],
+  '门店生命周期':['门店<1 年即衰退','生命周期 1–2 年','生命周期 2–4 年','生命周期 4–8 年','生命周期>8 年持续盈利'],
+  '品牌生命周期':['处于衰退期','成熟后期，明显老化','成熟期','成长期','上升早期，势能强'],
+  '扩张速度':['严重超承载力，接近失控','偏快，风险较高','适中偏快','与组织承载力匹配','稳健扩张，节奏优'],
+  '战略周期':['战略与实际严重脱节','周期错配，频繁摇摆','基本匹配但较被动','目标与周期匹配','战略节奏领先，提前布局']
+};
+const ANCHOR_LEVELS = [
+  {r:'1–2 分',label:'病变',color:'var(--s-sick)'},
+  {r:'3–4 分',label:'高风险',color:'var(--s-high)'},
+  {r:'5–6 分',label:'亚健康',color:'var(--s-sub)'},
+  {r:'7–8 分',label:'健康',color:'var(--s-ok)'},
+  {r:'9–10 分',label:'强势',color:'var(--s-strong)'}
+];
+
+/* 鲜芋仙演示案例分数（基于公开信息的主观评分，非审计结论） */
+const CASE = {
+  law:[7,8,7,8,7,6,6,8,7],
+  structure:[5,4,4,5,5,4,4,5,5,3,5],
+  stock:[8,7,7,5,4,7,6,6,6,6],
+  loop:[4,4,4,4,4,2,2,2,2,4,2,2,4],
+  time:[6,6,5,5,6,7,7,7,5,6]
+};
+
+/* ==================== 状态 ==================== */
+let scores = {}; // key: yuanKey-index -> score（未评时为预览值 5）
+let rated = {}; // key: yuanKey-index -> 是否已正式评分
+let dLevel = 1;
+let taskFields = {}; // yuanKey -> {action, owner, deadline, metric}
+let isCase = false; // 当前是否为鲜芋仙演示案例
+let snapshots = []; // 复诊快照 [{id,label,ts,state,summary}]
+YUAN.forEach(y=>y.inds.forEach((_,i)=>{ scores[y.key+'-'+i]=5; rated[y.key+'-'+i]=false;}));
+const TOTAL = YUAN.reduce((s,y)=>s+y.inds.length,0);
+const ratedCount = ()=>Object.values(rated).filter(Boolean).length;
+const esc = v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function level(s){
+  if(s<=2) return {label:'病变',color:'var(--s-sick)'};
+  if(s<=4) return {label:'高风险',color:'var(--s-high)'};
+  if(s<=6) return {label:'亚健康',color:'var(--s-sub)'};
+  if(s<=8) return {label:'健康',color:'var(--s-ok)'};
+  return {label:'强势',color:'var(--s-strong)'};
+}
+function levelByNum(s){
+  if(s<=2) return {label:'病变',color:'var(--s-sick)'};
+  if(s<=4) return {label:'高风险',color:'var(--s-high)'};
+  if(s<=6) return {label:'亚健康',color:'var(--s-sub)'};
+  if(s<=8) return {label:'健康',color:'var(--s-ok)'};
+  return {label:'强势',color:'var(--s-strong)'};
+}
+const f1 = n=>Number(n).toFixed(1);
+
+/* ==================== 渲染录入区 ==================== */
+function buildInputs(){
+const box = document.getElementById('yuanList');
+box.innerHTML = YUAN.map((y,yi)=>{
+const inds = y.inds.map((it,i)=>{
+const k = y.key+'-'+i, isR =!!rated[k];
+return `
+<div class="ind ${isR?'':'unrated'}" data-row="${k}">
+<div>
+<div class="ind-name">${it.n}<span class="ind-w">${it.w}%</span><button class="anchor-btn" onclick="openGuide('${it.n}')">标准</button>${isR?'':'<span class="unrated-tag">未评·预览5分</span>'}</div>
+<div class="ind-q">${it.q}</div>
+${anchorNote(it.n)}
+</div>
+<input type="range" min="1" max="10" step="1" value="${scores[k]}" data-k="${k}" aria-label="${it.n}">
+<input class="num" type="number" min="1" max="10" value="${isR?scores[k]:''}" placeholder="未评" data-k="${k}" aria-label="${it.n}分数">
+</div>`;
+}).join('');
+return `
+<div class="yuan ${yi===0?'open':''}" data-yuan="${y.key}">
+<div class="yuan-head" onclick="toggleYuan(this)">
+<span class="dot" style="background:${y.color}"></span>
+<span class="yuan-name">${y.name}</span>
+<span class="yuan-core">${y.core} · 权重 ${Math.round(y.w*100)}% · <span id="yr-${y.key}"></span></span>
+<span class="yuan-score" id="ys-${y.key}">—</span>
+<span class="badge" id="yb-${y.key}">—</span>
+<span class="chev">▶</span>
+</div>
+<div class="yuan-body">${inds}</div>
+</div>`;
+}).join('');
+
+box.querySelectorAll('input').forEach(el=>{
+el.addEventListener('input',e=>{
+if(e.target.value==='') return;
+let v = Math.max(1,Math.min(10,Number(e.target.value)||1));
+const k = e.target.dataset.k;
+scores[k]=v; rated[k]=true;
+const pair = box.querySelectorAll(`[data-k="${k}"]`);
+pair.forEach(p=>{ if(p!==e.target) p.value=v;});
+const row = box.querySelector(`[data-row="${k}"]`);
+if(row){ row.classList.remove('unrated'); const t=row.querySelector('.unrated-tag'); if(t) t.remove();}
+save();
+recalc();
+});
+});
+}
+function toggleYuan(head){ head.parentElement.classList.toggle('open');}
+
+/* ==================== 计算（双层模型） ==================== */
+function compute(scoresIn,ratedIn){
+const SC = scoresIn||scores, RT = ratedIn||rated;
+const yuanScores = YUAN.map(y=>{
+const tot = y.inds.reduce((s,_,i)=>s+SC[y.key+'-'+i]*y.inds[i].w,0);
+const wsum = y.inds.reduce((s,it)=>s+it.w,0); // 元内权重合计100%（2.2回路已补齐）
+return {...y, score: tot/wsum, wsum};
+});
+
+// 第一层：加权几何健康度 Hgeo = Π 元分^元权重（0–10，与加权诊断分同标尺）
+// 全5分→5.0（50%亚健康），全7分→7.0（70%健康）；短板被乘法惩罚，但不失真
+const weighted = yuanScores.reduce((s,y)=>s+y.score*y.w,0); // 加权诊断分 1-10
+const Hgeo = yuanScores.reduce((p,y)=>p*Math.pow(Math.max(y.score,0.01), y.w),1); // 0–10
+const H = Hgeo/10; // 0–1
+
+// 反事实：把每个元补到健康线 T=7，健康度提升多少 = 修复杠杆
+const T = 7;
+const counter = yuanScores.map(y=>{
+const target = Math.max(y.score, T); // 已达标的不动
+const factor = Math.pow(target/Math.max(y.score,0.01), y.w);
+return { key:y.key, name:y.name, color:y.color, score:y.score, target,
+h2:H*factor, gain:(H*factor-H), factor};
+}).sort((a,b)=>b.gain-a.gain);
+const counterMap = {}; counter.forEach(c=>counterMap[c.key]=c);
+
+// 主要矛盾口径（全系统统一）：未达7分的元中，修复杠杆最大者为第一主要矛盾，第二大为第二
+const shortboards = counter.filter(c=>c.score<T);
+const byKey = k=>yuanScores.find(y=>y.key===k);
+const first = shortboards[0]? byKey(shortboards[0].key): null;
+const second = shortboards[1]? byKey(shortboards[1].key): null;
+const ranked = counter.map(c=>byKey(c.key)); // 按修复杠杆降序
+
+// 每个元内低分指标（按失分贡献排序）
+function contradictions(y){
+const wsum = y.inds.reduce((s,it)=>s+it.w,0);
+return y.inds.map((it,i)=>({...it,score:SC[y.key+'-'+i],contrib:(10-SC[y.key+'-'+i])*(it.w/wsum)}))
+.sort((a,b)=>b.contrib-a.contrib);
+}
+
+// 工具触发：已评且 <=4 的低分指标，按 失分×元内权重×元权重 排序
+const triggers = [];
+yuanScores.forEach(y=>{
+const wsum = y.wsum;
+y.inds.forEach((it,i)=>{
+const sc = SC[y.key+'-'+i];
+if(RT[y.key+'-'+i] && sc<=4 && TOOLMAP[it.n]){
+triggers.push({ name:it.n, score:sc, prio:(10-sc)*(it.w/wsum)*y.w,
+cat:TOOLMAP[it.n][3], info:TOOLMAP[it.n]});
+}
+});
+});
+triggers.sort((a,b)=>b.prio-a.prio);
+
+// 结构性错配检测（存量→回路 等）
+const YS=k=>yuanScores.find(y=>y.key===k);
+const S=YS('stock'), C=YS('loop'), ST=YS('structure'), L=YS('law'), TM=YS('time');
+let mismatch='';
+if(S.score-C.score>=1.5) mismatch=`存量势能未转化为回路：存量 ${f1(S.score)} 分（有牌），但回路仅 ${f1(C.score)} 分（打不出）——品牌与会员心智没有变成高频复购。`;
+else if(ST.score-C.score>=1.5) mismatch=`结构能赚钱但留不住客：结构 ${f1(ST.score)} 分，回路仅 ${f1(C.score)} 分——赚得到第一次，留不住第二次。`;
+else if(L.score-ST.score>=1.5) mismatch=`顺势却不会做：规律 ${f1(L.score)} 分（顺风），结构仅 ${f1(ST.score)} 分——机会在，接不住。`;
+else if(ST.score-S.score>=1.5) mismatch=`会做但没沉淀：结构 ${f1(ST.score)} 分，存量仅 ${f1(S.score)} 分——能跑但缺可复用资产。`;
+else if(TM.score-C.score>=1.5) mismatch=`时间与回路错位：时间 ${f1(TM.score)} 分，回路仅 ${f1(C.score)} 分——撑得到今天，撑不到复购兑现。`;
+else mismatch=`五元相对均衡，无明显结构性错配；按修复杠杆最大者优先处理即可。`;
+
+return {yuanScores,weighted,H,Hgeo,counter,counterMap,shortboards,T,ranked,first,second,contradictions,triggers,mismatch};
+}
+
+/* ==================== 渲染结果 ==================== */
+function renderEvidence(){
+const n = ratedCount();
+const scorer = document.getElementById('scorer').value.trim();
+const source = document.getElementById('source').value.trim();
+const conf = document.getElementById('confidence').value;
+const parts = [];
+parts.push(n<TOTAL? `<b>预览结论 · 已评 ${n}/${TOTAL}</b>（未评项暂按 5 分）`: `<b>已评 ${n}/${TOTAL}</b>`);
+if(scorer) parts.push('评分人：'+esc(scorer));
+if(source) parts.push('依据：'+esc(source));
+parts.push('置信度：'+esc(conf));
+if(isCase) parts.push('<b>演示案例：基于公开信息的主观评分，非审计结论</b>');
+document.getElementById('evidenceBar').innerHTML = parts.join('　|　');
+const hint = document.getElementById('completeHint');
+if(hint) hint.textContent = `已评 ${n}/${TOTAL} · 未评暂按 5 分预览`;
+}
+function recalc(){
+const R = compute();
+
+// 录入区元分数 + 完成度
+R.yuanScores.forEach(y=>{
+document.getElementById('ys-'+y.key).textContent = f1(y.score);
+const lv = levelByNum(y.score);
+const b = document.getElementById('yb-'+y.key);
+b.textContent = lv.label; b.style.background = lv.color;
+const yr = document.getElementById('yr-'+y.key);
+if(yr) yr.textContent = '已评 '+y.inds.filter((_,i)=>rated[y.key+'-'+i]).length+'/'+y.inds.length;
+});
+renderEvidence();
+
+// 两个总分（同标尺：全5→50%亚健康，全7→70%健康）
+const wLv = levelByNum(R.weighted);
+document.getElementById('wScore').textContent = f1(R.weighted);
+document.getElementById('wScore').style.color = wLv.color;
+const ws = document.getElementById('wState'); ws.textContent = wLv.label; ws.style.background = wLv.color;
+document.getElementById('wSub').textContent = '百分制 ' + Math.round(R.weighted*10) + ' · Σ 五元得分×权重（管理层速读）';
+
+const pct = R.H*100;
+const hLv = levelByNum(R.Hgeo);
+document.getElementById('hScore').textContent = f1(pct);
+document.getElementById('hScore').style.color = hLv.color;
+const hs = document.getElementById('hState'); hs.textContent = hLv.label; hs.style.background = hLv.color;
+document.getElementById('hSub').textContent = 'H = Π 元分^权重 = ' + f1(R.Hgeo) + '/10 · 短板惩罚型几何分，与加权分同标尺';
+
+// 雷达
+drawRadar(R.yuanScores);
+
+// 排名：按修复杠杆降序
+document.getElementById('rankList').innerHTML = R.counter.map(c=>{
+return `<div class="rank-row">
+<span class="nm">${c.name}</span>
+<div class="bar-track"><div class="bar-fill" style="width:${c.score*10}%;background:${c.color}"></div></div>
+<span class="v">${f1(c.score)}</span>
+<span class="drag">${c.score>=R.T?'已达标':'杠杆 +'+f1(c.gain*100)+'pt'}</span>
+</div>`;
+}).join('');
+
+// 主要矛盾（杠杆口径；已达标不列为短板）
+const c1i = R.first? R.contradictions(R.first): [];
+const c2i = R.second? R.contradictions(R.second): [];
+const contraCard = (mId,dId,y,inds,ord)=>{
+const m=document.getElementById(mId), d=document.getElementById(dId);
+if(!y){ m.textContent='无'; d.innerHTML='五元均已达 7 分健康线，无'+ord+'主要矛盾。'; return;}
+const c = R.counterMap[y.key];
+m.textContent = y.name + ' ' + f1(y.score);
+d.innerHTML = '修复杠杆 <b>+'+f1(c.gain*100)+'pt</b>（补到 7 分 H '+f1(R.H*100)+'% → '+f1(c.h2*100)+'%）<br>核心断点：'+inds.slice(0,3).map(x=>x.tag).join(' × ');
+};
+contraCard('c1m','c1d',R.first,c1i,'第一');
+contraCard('c2m','c2d',R.second,c2i,'第二');
+if(R.first && R.second){
+document.getElementById('focusTxt').textContent = `先修复【${R.first.name}】的 ${c1i.slice(0,3).map(x=>x.tag).join('、')}，再补【${R.second.name}】的 ${c2i.slice(0,3).map(x=>x.tag).join('、')}。补到 7 分时健康度提升最大处，就是主要矛盾。`;
+}else if(R.first){
+document.getElementById('focusTxt').textContent = `只剩【${R.first.name}】未达健康线：修复 ${c1i.slice(0,3).map(x=>x.tag).join('、')}，其余四元保持并放大长板。`;
+}else{
+document.getElementById('focusTxt').textContent = `五元均已达 7 分健康线，无主要矛盾。当前任务是放大长板、固化机制，并按周期复诊，防止回落。`;
+}
+document.getElementById('mismatchTxt').textContent = R.mismatch;
+
+renderCheck(R);
+renderReportExtras(R);
+
+// 分类
+if(R.first){
+const cat = CATS[R.first.key];
+document.getElementById('catTag').textContent = cat.k;
+document.getElementById('catBox').innerHTML = `<b>${cat.k}</b><p>${cat.p}</p>`;
+}else{
+document.getElementById('catTag').textContent = '健康 · 放大期';
+document.getElementById('catBox').innerHTML = `<b>无主要矛盾 · 放大与复诊期</b><p>五元均已达健康线。解决方向：放大长板、固化回路与结构机制，扩张前先做复诊确认。</p>`;
+}
+
+renderDmsg();
+renderTools(R.triggers);
+renderCounter(R);
+renderDefs();
+renderTasks(R);
+renderRoadmap(R, c1i.slice(0,3), c2i.slice(0,3));
+
+if(document.getElementById('guideModal').classList.contains('show')) renderGuide();
+save();
+}
+
+/* 雷达图 */
+function drawRadar(yuanScores){
+  const svg = document.getElementById('radar');
+  const cx=210, cy=172, r=128;
+  const n=5;
+  const ang = i => -Math.PI/2 + i*2*Math.PI/n;
+  const pt = (i,ratio)=>[cx+Math.cos(ang(i))*r*ratio, cy+Math.sin(ang(i))*r*ratio];
+  let s = '';
+
+  // 网格圈
+  [0.25,0.5,0.75,1].forEach(rt=>{
+    const pts = yuanScores.map((_,i)=>pt(i,rt).map(v=>v.toFixed(1)).join(',')).join(' ');
+    s += `<polygon points="${pts}" fill="none" stroke="#e2e8f0" stroke-width="1"/>`;
+  });
+  // 轴线 + 标签
+  yuanScores.forEach((y,i)=>{
+    const [x,yy]=pt(i,1);
+    s += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+    const [lx,ly]=pt(i,1.18);
+    const col = levelByNum(y.score).color === 'var(--s-sick)' ? '#991b1b' : '#0f172a';
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="${col}">${y.name}</text>`;
+    s += `<text x="${lx.toFixed(1)}" y="${(ly+16).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="${y.color}">${f1(y.score)}</text>`;
+  });
+  // 数据多边形
+  const dataPts = yuanScores.map((y,i)=>pt(i,Math.max(y.score/10,0.05)).map(v=>v.toFixed(1)).join(',')).join(' ');
+  s += `<polygon points="${dataPts}" fill="rgba(37,99,235,.18)" stroke="#2563eb" stroke-width="2"/>`;
+  yuanScores.forEach((y,i)=>{
+    const [x,yy]=pt(i,Math.max(y.score/10,0.05));
+    s += `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="4" fill="${y.color}" stroke="#fff" stroke-width="1.5"/>`;
+  });
+  svg.innerHTML = s;
+}
+
+/* 成熟度 */
+function buildDscale(){
+  document.getElementById('dscale').innerHTML = DLEVELS.map((d,i)=>`
+    <div class="dcard ${i===dLevel?'active':''}" data-i="${i}" onclick="setD(${i})">
+      <div class="lv">${d.lv}</div>
+      <div class="nm">${d.nm}</div>
+      <div class="ds">${d.ds}</div>
+    </div>`).join('');
+}
+function setD(i){
+  dLevel=i;
+  document.querySelectorAll('.dcard').forEach((c,k)=>c.classList.toggle('active',k===i));
+  document.getElementById('dPill').textContent = DLEVELS[i].lv;
+  renderDmsg(); recalc();
+}
+function renderDmsg(){
+  document.getElementById('dmsg').innerHTML = `<b>${DLEVELS[dLevel].lv} · ${DLEVELS[dLevel].nm}：</b>${DMSG[DLEVELS[dLevel].lv]}`;
+}
+
+/* 工具：随数字化成熟度调整（低成熟度不推高阶工具） */
+function adaptTool(cat,info){
+const d=dLevel, lv=DLEVELS[d].lv;
+if(cat==='agent'){
+if(d<=2) return {tech:'先补基础：POS/会员/经营报表数据沉淀',status:'defer',label:'暂缓',why:lv+' 阶段数据未打通，AI Agent 无数据可用，先补基础'};
+if(d===3) return {tech:'AI 辅助分析（试点）',status:'pilot',label:'试点',why:lv+' 系统已打通，可小范围试点，暂不全自动决策'};
+return {tech:info[2],status:'go',label:'可上',why:lv+' 自动化/智能化基础具备，可上 AI Agent'};
+}
+if(cat==='ai'){
+if(d<=1) return {tech:'人工巡检 + 基础报表阈值提醒',status:'defer',label:'暂缓AI',why:lv+' 阶段先用规则预警，AI 预警暂缓'};
+if(d===2) return {tech:'BI 阈值预警',status:'pilot',label:'先做预警',why:lv+' 数据已可视化，先做阈值预警再谈 AI'};
+return {tech:info[2],status:'go',label:'可上',why:lv+' 数据与系统基础具备，可上 AI 智能预警'};
+}
+if(cat==='auto'){
+if(d<=2) return {tech:'SOP 标准化 + 表格/微信提醒',status:'defer',label:'先标准化',why:lv+' 阶段流程未标准化，自动化会固化混乱，先定 SOP'};
+if(d===3) return {tech:'Workflow 自动化（试点）',status:'pilot',label:'试点',why:lv+' 系统已打通，可选高频流程试点自动化'};
+return {tech:info[2],status:'go',label:'可上',why:lv+' 适合 Workflow 自动化减人工'};
+}
+if(d===0) return {tech:info[2]+'（基础版/单点先行）',status:'go',label:'先上基础',why:'D0 手工阶段：先上单点基础工具，把数据沉淀下来'};
+if(d===1) return {tech:info[2],status:'go',label:'可上',why:'D1 已有独立工具：重点打通数据、建经营看板'};
+if(d===2) return {tech:info[2],status:'go',label:'可上',why:'D2 数据已可视化：把主要矛盾固化为预警指标'};
+return {tech:info[2],status:'go',label:'可上',why:lv+' 基础具备，可与现有系统打通深化'};
+}
+function renderTools(triggers){
+const body = document.getElementById('toolBody');
+if(!triggers.length){ body.innerHTML='<tr><td colspan="5" class="empty">当前没有已评且 ≤4 分的指标——暂不触发强制工具，优先做复诊与经营验证。</td></tr>'; return;}
+const groups={};
+triggers.forEach(t=>{ (groups[t.cat]=groups[t.cat]||{info:t.info,items:[],prio:0}).items.push(t); groups[t.cat].prio=Math.max(groups[t.cat].prio,t.prio);});
+const rows = Object.keys(groups).map(k=>({k,g:groups[k],ad:adaptTool(k,groups[k].info)}))
+.sort((a,b)=>((a.ad.status==='defer')-(b.ad.status==='defer')) || (b.g.prio-a.g.prio))
+.map((r,idx)=>{
+const tags=r.g.items.sort((a,b)=>b.prio-a.prio).slice(0,6).map(x=>`<span class="tag">${x.name} ${x.score}</span>`).join('');
+return `<tr>
+<td><b>${idx+1}. ${r.g.info[0]}</b></td>
+<td>${r.g.info[1]}</td>
+<td class="tech">${r.ad.tech}</td>
+<td><span class="tool-status ${r.ad.status}">${r.ad.label}</span>${r.ad.why}</td>
+<td>${tags}</td>
+</tr>`;
+});
+body.innerHTML=rows.join('');
+}
+
+/* 反事实推演 */
+function renderCounter(R){
+const box=document.getElementById('counterList');
+box.innerHTML = R.counter.map((c,i)=>{
+const after=c.h2*100, base=R.H*100;
+const badge = c.score>=R.T? '<span class="gain zero">已达标</span>'
+: `<span class="gain pos">H ${f1(base)}% → ${f1(after)}%（+${f1(c.gain*100)}pt）</span>`;
+return `<div class="cf-row">
+<span class="r" style="background:${R.first&&c.key===R.first.key?'#b91c1c':c.color}">${i+1}</span>
+<span class="nm" style="color:${c.color}">${c.name}</span>
+<span class="v">${f1(c.score)}</span><span class="arrow">→</span><span class="v">${c.score>=R.T?'保持':f1(c.target)}</span>
+${badge}
+</div>`;
+}).join('');
+// 错序警示：数值取第一/第二主要矛盾自身的反事实增益
+const mt=document.getElementById('misorderTxt');
+if(R.first && R.second){
+const c1=R.counterMap[R.first.key], c2=R.counterMap[R.second.key];
+mt.textContent=`若只修【${R.second.name}】到 ${R.T} 分、而【${R.first.name}】仍停在 ${f1(R.first.score)} 分，系统健康度最多到 ${f1(c2.h2*100)}%；而先修【${R.first.name}】到 ${R.T} 分可达 ${f1(c1.h2*100)}%。顺序错了，投入会被杠杆更小处稀释。`;
+}else if(R.first){
+const c1=R.counterMap[R.first.key];
+mt.textContent=`只有一个主要矛盾【${R.first.name}】：补到 ${R.T} 分，健康度 ${f1(R.H*100)}% → ${f1(c1.h2*100)}%。其余四元已达标，不要平均用力。`;
+}else{
+mt.textContent=`五元均已达 ${R.T} 分健康线，无错序风险。当前重点是放大长板与定期复诊。`;
+}
+}
+
+/* 五元定义卡 */
+function renderDefs(){
+  document.getElementById('defList').innerHTML = YUAN.map(y=>`
+    <div class="defc">
+      <div class="dn"><span class="dot" style="background:${y.color}"></span>${y.name}</div>
+      <div class="dq">${y.def}</div>
+      <div class="db">${y.boundary}</div>
+    </div>`).join('');
+}
+
+/* 五段式战略任务 */
+function pickThird(R){
+const used = [R.first&&R.first.key, R.second&&R.second.key];
+const stock=R.yuanScores.find(y=>y.key==='stock');
+if(stock &&!used.includes(stock.key)){
+return {y:stock, mode: stock.score>=R.T?'放大':'修'};
+}
+const cand=[...R.yuanScores].sort((a,b)=>b.score-a.score).find(y=>!used.includes(y.key));
+return {y:cand, mode: cand.score>=R.T?'放大':'修'};
+}
+function renderTasks(R){
+let items;
+if(R.first){
+items=[{y:R.first,no:1,mode:'修'}];
+if(R.second) items.push({y:R.second,no:2,mode:'修'});
+const third=pickThird(R);
+items.push({y:third.y,no:items.length+1,mode:third.mode});
+}else{
+// 全部达标：放大长板 + 复诊，不再生成短板话术
+const top=[...R.yuanScores].sort((a,b)=>b.score-a.score);
+items=[{y:top[0],no:1,mode:'放大'},{y:top[1],no:2,mode:'放大'}];
+const third=pickThird(R);
+if(third.y.key!==top[0].key && third.y.key!==top[1].key) items.push({y:third.y,no:3,mode:'放大'});
+}
+const html = items.map(it=>{
+const Y=it.y;
+const allInds=R.contradictions(Y);
+const cArr = it.mode==='放大'
+? [...allInds].sort((a,b)=>b.score-a.score).slice(0,3)
+: allInds.slice(0,3);
+const facts=cArr.map(x=>`${x.n} ${x.score}分`).join('、');
+const tags=cArr.map(x=>x.tag).join('×');
+let judge, mechTxt, consTxt, rxTxt;
+if(it.mode==='放大'){
+judge=`【${Y.name}】${f1(Y.score)} 分，已达健康线，是长板与势能所在，应被放大而非平均用力`;
+mechTxt=`把长板与回路/结构连接，形成杠杆：${cArr.map(x=>x.n).join('、')} 是最值得复用的资产`;
+consTxt=`若不放大，最强资产被闲置，增长只能靠硬撑`;
+rxTxt=`以【${Y.name}】为支点放大：把品牌心智/会员资产/供应链能力复用到新场景与新客群，并定期复诊防回落`;
+}else{
+const c=R.counterMap[Y.key];
+judge=`【${Y.name}】${f1(Y.score)} 分，是第${it.no===1?'一':'二'}主要矛盾，修复杠杆 +${f1(c.gain*100)}pt（补到 ${R.T} 分 H ${f1(R.H*100)}% → ${f1(c.h2*100)}%）；断点 ${tags}`;
+mechTxt=mech(Y.name,cArr);
+consTxt=cons(Y.name);
+rxTxt=rx(Y.name,cArr);
+}
+const tf = taskFields[Y.key]||{};
+const actionVal = tf.action!==undefined? tf.action: rxTxt;
+return `
+<div class="task">
+<div class="task-h" style="background:linear-gradient(135deg,${Y.color},${Y.color}cc)">
+<span class="tn">第 ${it.no} 战略任务</span><span>${it.mode} ${Y.name}</span>
+</div>
+<div class="task-body">
+<div class="seg fact"><span class="sl">事实</span>${facts}</div>
+<div class="seg judge"><span class="sl">判断</span>${judge}</div>
+<div class="seg mech"><span class="sl">机制</span>${mechTxt}</div>
+<div class="seg cons"><span class="sl">后果</span>${consTxt}</div>
+<div class="seg rx"><span class="sl">处方方向</span>${rxTxt}</div>
+</div>
+<div class="task-fields">
+<div><label>动作（可编辑）</label><textarea class="tf-input" rows="2" data-yuan="${Y.key}" data-field="action" placeholder="把处方方向落成具体动作">${esc(actionVal)}</textarea></div>
+<div><label>负责人</label><input class="tf-input" data-yuan="${Y.key}" data-field="owner" value="${esc(tf.owner||'')}" placeholder="如：运营负责人"></div>
+<div><label>期限</label><input class="tf-input" data-yuan="${Y.key}" data-field="deadline" value="${esc(tf.deadline||'')}" placeholder="如：30天内 / 2026-01-31"></div>
+<div><label>验收指标</label><input class="tf-input" data-yuan="${Y.key}" data-field="metric" value="${esc(tf.metric||'')}" placeholder="如：复购率 18% → 25%"></div>
+</div>
+</div>`;
+}).join('');
+document.getElementById('taskList').innerHTML=html;
+document.querySelectorAll('#taskList.tf-input').forEach(el=>{
+el.addEventListener('input',e=>{
+const k=e.target.dataset.yuan, f=e.target.dataset.field;
+taskFields[k]=taskFields[k]||{};
+taskFields[k][f]=e.target.value;
+save();
+});
+});
+}
+
+/* 机制/后果/处方 文案库 */
+function mech(name,cArr){
+  const tags=cArr.map(x=>x.tag).join('×');
+  const m={
+    '规律':'战略方向与市场规律错配，越努力越偏离；外部顺势没被转化为企业优势。',
+    '结构':'生产关系与利益结构失衡，交易/权责/能力不清，连而不锁。',
+    '存量':'已有势能（品牌/会员/供应链）躺在账上，没有被重新组合调用。',
+    '回路':'曝光→到店→成交→满意→复购→裂变之间存在断点，势能无法自我强化。',
+    '时间':'回本周期 > 现金流承受周期，战略可能撑不到结果兑现。'
+  };
+  return (m[name]||'关键环节失守，价值无法持续转化。')+(tags?` 断点：${tags}。`:'');
+}
+function cons(name){
+  const c={
+    '规律':'市场机会在，但企业接不住，投入产出持续恶化。',
+    '结构':'规模越大、管理越乱，增长反而放大风险。',
+    '存量':'有牌打不出，重复投入从零开始。',
+    '回路':'获客成本上升、复购不继，增长不可持续。',
+    '时间':'方向可能对，但现金流撑不到结果，先死于途中。'
+  };
+  return c[name]||'经营结果无法持续。';
+}
+function rx(name,cArr){
+  const tags=cArr.map(x=>x.tag).join('、');
+  const r={
+    '规律':'重估赛道/人群/场景/产品，先校准方向再谈效率。',
+    '结构':'重构交易结构、利益结构、权责结构、能力结构；先解决“连而不锁”。',
+    '存量':'盘点并重新组合品牌、会员、供应链、数据等存量。',
+    '回路':'找到断点，重建消费回路：会员账户→复购机制→口碑裂变。',
+    '时间':'降投入、缩短回本、提高现金周转，控制扩张速度。'
+  };
+  return (r[name]||'针对断点设计动作。')+(tags?` 优先处理：${tags}。`:'');
+}
+
+/* 资源配置方案（三阶段） */
+function renderRoadmap(R,c1,c2){
+const third=pickThird(R), S=third.y;
+const a1=c1.map(x=>x.tag).join('、'), a2=c2.map(x=>x.tag).join('、');
+let p1,p2;
+if(R.first){
+const c=R.counterMap[R.first.key];
+p1=`<div class="phase p1">
+<div class="ph">第一阶段 · 修 ${R.first.name}（修复杠杆最大）</div>
+<ul>
+<li>先修断点：${a1}</li>
+<li>目标：${R.first.name} 从 ${f1(R.first.score)} → ${R.T} 分，健康度预计 ${f1(R.H*100)}% → ${f1(c.h2*100)}%（+${f1(c.gain*100)} 个百分点）</li>
+<li>不碰规模、不碰扩张，先把杠杆最大处补上</li>
+</ul>
+</div>`;
+}else{
+const top=[...R.yuanScores].sort((a,b)=>b.score-a.score)[0];
+p1=`<div class="phase p1">
+<div class="ph">第一阶段 · 放大长板「${top.name}」</div>
+<ul>
+<li>五元均已达 ${R.T} 分健康线，无主要矛盾</li>
+<li>把最强资产（${top.name} ${f1(top.score)} 分）做成杠杆，而非平均用力</li>
+<li>扩张前先复诊确认，防止回落</li>
+</ul>
+</div>`;
+}
+if(R.second){
+const c=R.counterMap[R.second.key];
+p2=`<div class="phase p2">
+<div class="ph">第二阶段 · 修 ${R.second.name}</div>
+<ul>
+<li>补第二主要矛盾：${a2}</li>
+<li>目标：${R.second.name} 从 ${f1(R.second.score)} → ${R.T} 分，健康度预计再提升 ${f1(c.gain*100)} 个百分点（单项口径）</li>
+<li>把第一阶段的回路/结构固化为标准与机制</li>
+</ul>
+</div>`;
+}else{
+p2=`<div class="phase p2">
+<div class="ph">第二阶段 · 保持与复诊</div>
+<ul>
+<li>${R.first?'其余四元已达健康线，保持即可，不要平均用力':'固化回路与结构机制，防止健康度回落'}</li>
+<li>按月/季复诊：对比雷达图与健康度，进入下一轮</li>
+<li>复诊时更新评分依据与置信度</li>
+</ul>
+</div>`;
+}
+const p3title = third.mode==='放大'? `第三阶段 · 放大长板「${S.name}」与规模`: `第三阶段 · 补 ${S.name}`;
+const p3li = third.mode==='放大'
+? `<li>把长板资产（${S.name} ${f1(S.score)} 分，已达健康线）做成杠杆，而非平均用力</li>
+<li>此时才谈门店扩张 / 加盟 / 跨品类</li>
+<li>五元复诊：对比雷达图与健康度，进入下一轮</li>`
+: `<li>补齐 ${S.name}：${S.name} ${f1(S.score)} 分仍未达 ${R.T} 分健康线</li>
+<li>达标后再谈扩张与规模</li>
+<li>五元复诊：对比雷达图与健康度，进入下一轮</li>`;
+document.getElementById('roadmap').innerHTML = p1 + p2 + `
+<div class="phase p3">
+<div class="ph">${p3title}</div>
+<ul>${p3li}</ul>
+</div>`;
+}
+
+/* ==================== 存取 ==================== */
+const LS_KEY='wuyuan_v23';
+const LS_KEY_OLD='wuyuan_v22';
+function defaultPre23(){
+return {
+  priorMarks:{},          // i -> {status:'符合'|'偏离', note}
+  trustConds:{community:false,safety:false,ticket:false,relation:false},
+  trustNotes:'',
+  evidenceTri:{},         // '组/项' -> '有数据'|'无数据'|'待核实'
+  checkText:'',
+  checkChoice:'',         // 结构化选择：''|law|structure|stock|loop|time|other
+  evidenceDemo:false      // 证据三态是否为演示填充（独立于状态值）
+};
+}
+const CHECK_CHOICES=['law','structure','stock','loop','time','other'];
+const CHK_NAME={law:'规律',structure:'结构',stock:'存量',loop:'回路',time:'时间',other:'其他'};
+function mergePre23(d){
+const base=defaultPre23();
+if(!d||typeof d!=='object') return base;
+// 证据三态归一化：兼容历史「待核实（演示）」等非标准值，统一为标准「待核实」并打演示标记
+let tri = d.evidenceTri&&typeof d.evidenceTri==='object'? Object.assign({},d.evidenceTri): base.evidenceTri;
+let demo = typeof d.evidenceDemo==='boolean'? d.evidenceDemo: base.evidenceDemo;
+const TRI=['有数据','无数据','待核实'];
+Object.keys(tri).forEach(k=>{
+  const v=tri[k];
+  if(typeof v==='string' && v.indexOf('待核实')===0 && v!=='待核实'){ tri[k]='待核实'; demo=true; }
+  else if(v && TRI.indexOf(v)<0) tri[k]='待核实';
+});
+return {
+  priorMarks: d.priorMarks&&typeof d.priorMarks==='object'? d.priorMarks: base.priorMarks,
+  trustConds: Object.assign({},base.trustConds, d.trustConds&&typeof d.trustConds==='object'? d.trustConds:{}),
+  trustNotes: typeof d.trustNotes==='string'? d.trustNotes: base.trustNotes,
+  evidenceTri: tri,
+  checkText: typeof d.checkText==='string'? d.checkText: base.checkText,
+  checkChoice: CHECK_CHOICES.indexOf(d.checkChoice)>=0? d.checkChoice: base.checkChoice,
+  evidenceDemo: demo
+};
+}
+function save(){
+const company=document.getElementById('company').value;
+const cdate=document.getElementById('cdate').value;
+const scorer=document.getElementById('scorer').value;
+const source=document.getElementById('source').value;
+const confidence=document.getElementById('confidence').value;
+const pre=currentPre23();
+try{ localStorage.setItem(LS_KEY,JSON.stringify({scores,rated,dLevel,company,cdate,scorer,source,confidence,taskFields,isCase,snapshots,
+  priorMarks:pre.priorMarks,trustConds:pre.trustConds,trustNotes:pre.trustNotes,evidenceTri:pre.evidenceTri,checkText:pre.checkText,checkChoice:pre.checkChoice,evidenceDemo:pre.evidenceDemo}));}catch(e){}
+const n=ratedCount();
+const meta=[company||'未命名企业','诊断日期 '+(cdate||'—')];
+if(scorer) meta.push('评分人 '+scorer);
+if(source) meta.push('依据 '+source);
+meta.push('置信度 '+confidence);
+meta.push(n<TOTAL?`预览结论·已评 ${n}/${TOTAL}`:`已评 ${n}/${TOTAL}`);
+if(isCase) meta.push('演示案例：基于公开信息的主观评分，非审计结论');
+meta.push('本报告基于录入评分自动生成');
+document.getElementById('printMeta').textContent = meta.join('　|　');
+}
+function load(){
+try{
+const d=JSON.parse(localStorage.getItem(LS_KEY)||localStorage.getItem(LS_KEY_OLD));
+if(d){
+if(d.scores) Object.assign(scores,d.scores);
+if(d.rated) Object.assign(rated,d.rated);
+if(typeof d.dLevel==='number') dLevel=d.dLevel;
+if(d.company) document.getElementById('company').value=d.company;
+if(d.cdate) document.getElementById('cdate').value=d.cdate;
+if(d.scorer) document.getElementById('scorer').value=d.scorer;
+if(d.source) document.getElementById('source').value=d.source;
+if(d.confidence) document.getElementById('confidence').value=d.confidence;
+if(d.taskFields) taskFields=d.taskFields;
+isCase=!!d.isCase;
+if(Array.isArray(d.snapshots)) snapshots=d.snapshots;
+applyPre23(mergePre23(d));
+}
+}catch(e){}
+}
+
+/* ==================== 按钮 ==================== */
+function loadCase(){
+YUAN.forEach(y=>CASE[y.key].forEach((v,i)=>{ scores[y.key+'-'+i]=v; rated[y.key+'-'+i]=true;}));
+isCase=true;
+document.getElementById('company').value='鲜芋仙（演示案例）';
+if(!document.getElementById('source').value) document.getElementById('source').value='演示案例：基于公开信息的主观评分，非审计结论';
+// 2.3 新增字段：案例给合理默认（先验符合、证据标准「待核实」+独立演示标记、校验题预填示例并标注演示）
+priorMarks={}; PRIORS.forEach((_,i)=>priorMarks[i]={status:'符合',note:''});
+trustConds={community:true,safety:true,ticket:false,relation:true}; trustNotes='演示：社区关系型 + 食安敏感 + 复购型，命中 3 项触发';
+evidenceTri={}; EVIDENCE_GROUPS.forEach(g=>g.items.forEach(it=>{ evidenceTri[g.name+'|'+it]='待核实'; }));
+evidenceDemo=true; // 独立演示标记：证据三态为演示填充值，非真实采集
+checkChoice='loop'; // 鲜芋仙第一主要矛盾为回路，演示一致正例
+checkText='演示示例：真正的根基是「稳定复购的会员回路」——门店密度带来的顺路便利与产品稳定，最终要靠会员复购循环放大（演示填充，非真实诊断）';
+buildInputs(); renderPre23(); recalc();
+}
+function resetAll(){
+YUAN.forEach(y=>y.inds.forEach((_,i)=>{ scores[y.key+'-'+i]=5; rated[y.key+'-'+i]=false;}));
+isCase=false;
+const srcEl=document.getElementById('source');
+if(srcEl.value.indexOf('演示案例')===0) srcEl.value='';
+const compEl=document.getElementById('company');
+if(compEl.value.indexOf('演示案例')>=0) compEl.value='';
+priorMarks={}; trustConds={community:false,safety:false,ticket:false,relation:false}; trustNotes='';
+evidenceTri={}; checkText=''; checkChoice=''; evidenceDemo=false;
+buildInputs(); renderPre23(); recalc();
+}
+function downloadReport(){
+const company=document.getElementById('company').value.trim()||'未命名企业';
+// 同步任务四字段当前值进 DOM，确保克隆报告带最新内容
+document.querySelectorAll('#taskList.tf-input').forEach(el=>{
+if(el.tagName==='TEXTAREA') el.textContent=el.value; else el.setAttribute('value',el.value);
+});
+const node=document.querySelector('.wrap').cloneNode(true);
+node.querySelectorAll('.no-print,.toolbar,.input-panel,.legend').forEach(n=>n.remove());
+const head=node.querySelector('.print-head');
+if(head) head.style.display='block';
+// 显示 2.3 增补报告节
+const ex=node.querySelector('#reportExtras'); if(ex) ex.style.display='block';
+const style=document.querySelector('style').outerHTML;
+const html=`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>${esc(company)}·餐饮经营数字化体检报告</title>${style}</head><body>${node.outerHTML}</body></html>`;
+const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+a.download=`${company.replace(/[\\/:*?"<>|]/g,'_')}·体检报告.html`; a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ==================== 复诊快照 / 导出导入 ==================== */
+function currentState(){
+return {scores:{...scores},rated:{...rated},dLevel,
+company:document.getElementById('company').value,
+cdate:document.getElementById('cdate').value,
+scorer:document.getElementById('scorer').value,
+source:document.getElementById('source').value,
+confidence:document.getElementById('confidence').value,
+taskFields:JSON.parse(JSON.stringify(taskFields)),isCase,
+priorMarks:JSON.parse(JSON.stringify(priorMarks)),
+trustConds:JSON.parse(JSON.stringify(trustConds)),
+trustNotes, evidenceTri:JSON.parse(JSON.stringify(evidenceTri)), checkText, checkChoice, evidenceDemo};
+}
+function summarize(state){
+const R=compute(state.scores,state.rated);
+const yuan={}; R.yuanScores.forEach(y=>yuan[y.key]=y.score);
+const pack=y=>y?{key:y.key,name:y.name,score:y.score,gain:R.counterMap[y.key].gain}:null;
+return {weighted:R.weighted,H:R.H*100,yuan,first:pack(R.first),second:pack(R.second),
+rated:Object.values(state.rated||{}).filter(Boolean).length,
+checkText: state.checkText||'', checkChoice: state.checkChoice||'', evidenceDemo: !!state.evidenceDemo, evidenceCompleteness: evidenceComplete(state.evidenceTri||{})};
+}
+function applyState(d){
+if(!d||typeof d!=='object') throw new Error('数据格式不正确');
+if(d.scores) Object.assign(scores,d.scores);
+if(d.rated) Object.assign(rated,d.rated);
+if(typeof d.dLevel==='number') dLevel=Math.max(0,Math.min(5,d.dLevel));
+const set=(id,v)=>{ if(v!==undefined&&v!==null) document.getElementById(id).value=v;};
+set('company',d.company); set('cdate',d.cdate); set('scorer',d.scorer);
+set('source',d.source); set('confidence',d.confidence);
+if(d.taskFields) taskFields=d.taskFields;
+isCase=!!d.isCase;
+applyPre23(mergePre23(d));
+buildInputs(); buildDscale();
+document.getElementById('dPill').textContent=DLEVELS[dLevel].lv;
+recalc(); renderSnapshots();
+}
+function saveSnapshot(){
+const state=currentState();
+const label=document.getElementById('snapshotLabel').value.trim()
+|| ((state.company||'未命名企业')+' · '+(state.cdate||new Date().toISOString().slice(0,10)));
+snapshots.push({id:'snap-'+Date.now(),label,ts:new Date().toISOString(),state,summary:summarize(state)});
+document.getElementById('snapshotLabel').value='';
+save(); renderSnapshots();
+}
+function deleteSnapshot(id){
+snapshots=snapshots.filter(x=>x.id!==id); save(); renderSnapshots();
+}
+function loadSnapshot(id){
+const snap=snapshots.find(x=>x.id===id); if(!snap) return;
+applyState(JSON.parse(JSON.stringify(snap.state)));
+}
+function fmtDelta(v,unit){
+const cls=v>0.005?'delta-up':(v<-0.005?'delta-down':'delta-flat');
+const sign=v>0.005?'+':'';
+return `<span class="${cls}">${sign}${v.toFixed(1)}${unit||''}</span>`;
+}
+function renderSnapshots(){
+const list=document.getElementById('snapshotList');
+const selA=document.getElementById('snapA'), selB=document.getElementById('snapB');
+if(!list||!selA||!selB) return;
+const prevA=selA.value, prevB=selB.value;
+list.innerHTML=snapshots.length? snapshots.map(x=>
+`<span class="snap-item"><b>${esc(x.label)}</b> · H ${x.summary.H.toFixed(1)}% · 已评 ${x.summary.rated}/${TOTAL}<button onclick="loadSnapshot('${x.id}')">载入</button><button onclick="deleteSnapshot('${x.id}')">删除</button></span>`).join('')
+: '<span class="hint">暂无快照。完成一次诊断后点“保存当前诊断快照”，复诊时再存第二次即可对比。</span>';
+const opts=snapshots.map(x=>`<option value="${x.id}">${esc(x.label)}</option>`).join('');
+selA.innerHTML=opts; selB.innerHTML=opts;
+if(snapshots.some(x=>x.id===prevA)) selA.value=prevA;
+if(snapshots.some(x=>x.id===prevB)) selB.value=prevB;
+if(snapshots.length>=2 && selA.value===selB.value){ selA.value=snapshots[0].id; selB.value=snapshots[snapshots.length-1].id;}
+renderCompare();
+}
+function renderCompare(){
+const box=document.getElementById('compareBox'); if(!box) return;
+const a=snapshots.find(x=>x.id===document.getElementById('snapA').value);
+const b=snapshots.find(x=>x.id===document.getElementById('snapB').value);
+if(!a||!b||a.id===b.id){ box.innerHTML=snapshots.length>=2?'':'<div class="hint">保存两次快照后，这里显示健康度、五元分与主要矛盾的前后变化。</div>'; return;}
+const A=a.summary,B=b.summary;
+const rows=[['系统健康度 H',A.H,B.H,'%'],['加权诊断分',A.weighted,B.weighted,'']]
+.concat(YUAN.map(y=>[y.name,A.yuan[y.key],B.yuan[y.key],'']));
+const nameOf=f=>f?f.name+' '+f.score.toFixed(1)+'分':'无（已达健康线）';
+const transferred=(A.first&&A.first.key)!==(B.first&&B.first.key);
+const verdict=!A.first&&!B.first?'两次均无主要矛盾（五元达健康线）'
+: transferred?`主要矛盾已转移：${nameOf(A.first)} → ${nameOf(B.first)}`
+: `主要矛盾未转移：仍为，继续集中优势兵力`;
+box.innerHTML=`<table class="cmp-table"><thead><tr><th>指标</th><th>前：${esc(a.label)}</th><th>后：${esc(b.label)}</th><th>变化</th></tr></thead><tbody>`
++rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1].toFixed(1)}${r[3]}</td><td>${r[2].toFixed(1)}${r[3]}</td><td>${fmtDelta(r[2]-r[1],r[3]==='%'?'pt':'')}</td></tr>`).join('')
++`<tr><td><b>第一主要矛盾</b></td><td>${nameOf(A.first)}</td><td>${nameOf(B.first)}</td><td colspan="1">${verdict}</td></tr>`
++`<tr><td><b>第二主要矛盾</b></td><td>${nameOf(A.second)}</td><td>${nameOf(B.second)}</td><td></td></tr>`
++`<tr><td><b>证据完备度</b></td><td>${A.evidenceCompleteness.have}/${A.evidenceCompleteness.total}</td><td>${B.evidenceCompleteness.have}/${B.evidenceCompleteness.total}</td><td>${fmtDelta(B.evidenceCompleteness.have-A.evidenceCompleteness.have,'项')}</td></tr>`
++`<tr><td><b>校验题·结构化选择</b></td><td>${CHK_NAME[A.checkChoice]||'未选'}</td><td>${CHK_NAME[B.checkChoice]||'未选'}</td><td>${A.checkChoice===B.checkChoice?'未改':'已更新'}</td></tr>`
++`<tr><td><b>校验题·自由文本</b></td><td>${A.checkText?esc(A.checkText):'—'}</td><td>${B.checkText?esc(B.checkText):'—'}</td><td>${A.checkText===B.checkText?'未改':'已更新'}</td></tr>`
++'</tbody></table>';
+}
+function exportData(){
+const data={app:'wuyuan-diagnostic',version:'2.3',exportedAt:new Date().toISOString(),
+current:currentState(),snapshots};
+const company=(data.current.company||'未命名企业').replace(/[\\/:*?"<>|]/g,'_');
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+a.download=company+'·五元诊断数据.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function importDataFile(file){
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const data=JSON.parse(reader.result);
+const cur=data.current||data;
+if(!cur||!cur.scores) throw new Error('缺少评分数据');
+if(Array.isArray(data.snapshots)) snapshots=data.snapshots;
+applyState(cur); save();
+alert('导入成功：评分、证据信息、处方任务、2.3 新增字段与快照已恢复（旧版 JSON 缺失的新字段已给默认值）。');
+}catch(e){ alert('导入失败：'+e.message);}
+};
+reader.readAsText(file);
+}
+
+/* ==================== 评分标准手册 ==================== */
+let guideFilter = 'all';
+function openGuide(name){
+  const mask=document.getElementById('guideModal');
+  mask.classList.add('show');
+  document.body.style.overflow='hidden';
+  if(name){
+    document.getElementById('guideSearch').value=name;
+    guideFilter='all';
+    buildGuideTabs();
+    renderGuide(name);
+    setTimeout(()=>{
+      const hit=document.querySelector('#guideBody tr.hit');
+      if(hit) hit.scrollIntoView({block:'center',behavior:'smooth'});
+    },60);
+  }else{
+    document.getElementById('guideSearch').value='';
+    renderGuide();
+  }
+}
+function closeGuide(){
+  document.getElementById('guideModal').classList.remove('show');
+  document.body.style.overflow='';
+}
+function buildGuideTabs(){
+  const tabs=[{k:'all',n:'全部 53 项',c:'#0f172a'}].concat(YUAN.map(y=>({k:y.key,n:y.name,c:y.color})));
+  document.getElementById('guideTabs').innerHTML=tabs.map(t=>
+    `<div class="gtab ${guideFilter===t.k?'active':''}" data-k="${t.k}" onclick="setGuideFilter('${t.k}')">${t.n}</div>`).join('');
+}
+function setGuideFilter(k){
+  guideFilter=k; buildGuideTabs(); renderGuide();
+}
+function renderGuide(highlight){
+  const kw=(document.getElementById('guideSearch').value||'').trim();
+  let found=false;
+  let html=`<div class="guide-note">共 53 项指标 · 每项 5 档。已评项当前得分所在档位以蓝框标出，未评项无蓝框。</div>`;
+  YUAN.forEach(y=>{
+    if(guideFilter!=='all' && guideFilter!==y.key) return;
+    const rows=[];
+    y.inds.forEach((it,i)=>{
+      const match=!kw || it.n.includes(kw) || it.q.includes(kw);
+      if(!match) return;
+      found=true;
+      const cur=scores[y.key+'-'+i];
+      const ci=rated[y.key+'-'+i]? (cur<=2?0:cur<=4?1:cur<=6?2:cur<=8?3:4): -1;
+      const isHi = highlight===it.n;
+      const cells=ANCHORS[it.n].map((a,k)=>
+        `<td class="lv ${k===ci?'cur':''}"><span class="dotmark" style="background:${ANCHOR_LEVELS[k].color}"></span>${a}</td>`).join('');
+      rows.push(`<tr class="${isHi?'hit':''}" data-n="${it.n}">
+        <td class="gm">${it.n}<span class="gq">权重 ${it.w}%</span></td>
+        <td>${it.q}</td>${cells}</tr>`);
+    });
+    if(!rows.length) return;
+    html+=`<div class="ggroup">
+      <h4 style="background:${y.color}"><span class="dot" style="background:#fff"></span>${y.name} · ${y.core}
+      <span style="margin-left:auto;font-size:11px;font-weight:600;opacity:.85">权重 ${Math.round(y.w*100)}%</span></h4>
+      <table class="gtable">
+        <colgroup><col style="width:13%"><col style="width:15%"><col><col><col><col><col></colgroup>
+        <thead><tr><th class="h1">指标 / 权重</th><th class="h2">核心问题</th>
+        ${ANCHOR_LEVELS.map(l=>`<th><span class="dotmark" style="background:${l.color}"></span>${l.r} ${l.label}</th>`).join('')}</tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    </div>`;
+  });
+  if(!found && kw) html='<div class="gempty">没有匹配的指标，换个关键词试试。</div>';
+  document.getElementById('guideBody').innerHTML=html;
+}
+
+/* ==================== 2.3 六项落地 ==================== */
+/* L0 行业先验：9 条社区餐饮先验 */
+const PRIORS = [
+  '自由竞争零散市场（CR5＜30%）：核心策略是克服零散、走向集中化/连锁复制',
+  '人力密集：核心是人效，质量依赖人，规模经济受限',
+  '高频刚需：重忠诚与分销/私域；三餐频次决定顺路半径价值',
+  '范围生意：物理辐射半径决定客源；需求密度决定选址生死',
+  '低进入壁垒、高同质化：差异化或成本优势二选一',
+  '边际交付时间成本高：总部聚焦零边际成本工作，其余下放门店/加盟商',
+  '加盟总部轻资产、门店重资产；高变动成本，租金本质是获客成本',
+  '商品非标、供应链复杂度中高（鸡肉品类看上游话语权）',
+  '季节/闲忙时波动明显：排班与备货按波动设计'
+];
+/* 性价比锚点：挂 价格带/客单结构/毛利结构/产品满意度 */
+const VALUE_ANCHORS = {
+  title:'性价比锚点 · 顾客总价值 / 顾客总成本（A 级）',
+  value:['产品本身','口味稳定','出餐速度','卫生与食安感','服务兑现','场景便利（顺路/三餐）','社区关系与面子','情感满足'],
+  cost:['价格','时间成本（排队/绕路）','选择成本（菜单难懂）','风险成本（踩雷/食安担忧）','机会成本（同价位替代）'],
+  judge:'先问总价值哪项缺失、总成本哪项过高，再给分；只看价格给分视为误判。'
+};
+const VALUE_INDS = ['价格带','客单结构','毛利结构','产品满意度'];
+/* 利益分配锚点：挂 加盟/直营结构/供应链结构/组织能力 */
+const INTEREST_ANCHORS = {
+  title:'利益分配锚点 · 结构元（优先级高）',
+  core:'价值创造之后，利益怎么分？加盟商/门店、员工、供应商、总部各方分利是否可持续？',
+  red:['加盟商没利润（体系会坏）','员工没利益（服务质量会坏）','供应商无合理利润（供应链会坏）','总部只抽成不赋能'],
+  ref:'各方都有可持续利润且规则透明=高分；一方长期失血靠补贴/压榨维持=低分。'
+};
+const INTEREST_INDS = ['加盟/直营结构','供应链结构','组织能力'];
+/* 信任触发：4 条件 */
+const TRUST_CONDITIONS = [
+  {k:'community',n:'行业属性：社区关系型'},
+  {k:'safety',n:'购买风险：食安敏感'},
+  {k:'ticket',n:'客单水平：需建立信任才成交'},
+  {k:'relation',n:'关系周期：复购型'}
+];
+/* 信任四要素与有形证据，挂 口碑/复购率/品牌资产/内容口碑资产 */
+const TRUST_ELEMS = [
+  {n:'可信度',ev:'食安公示、资质证照、品质稳定记录',ind:'口碑'},
+  {n:'专业度',ev:'出餐兑现、标准化、产品稳定性',ind:'复购率'},
+  {n:'亲密度',ev:'社区关系、熟人推荐、互动频次',ind:'品牌资产'},
+  {n:'自私度（越低越信任）',ev:'是否让利、售后兑现、口碑真实性',ind:'内容/口碑资产'}
+];
+/* L3 证据层清单：5 组，每项三态；严格区分「无数据」与「待核实」 */
+const EVIDENCE_GROUPS = [
+  {name:'财务',items:['近3个月营收','毛利率','净利','现金流','房租/人工占比','回本周期']},
+  {name:'经营',items:['日均客流/订单','客单价','堂食/外卖占比','复购或会员数据','损耗']},
+  {name:'市场',items:['点评评分与评价','竞对价格带','顺路半径内客源']},
+  {name:'供给',items:['主力产品售价与食材成本率','供应商结构与账期']},
+  {name:'组织',items:['人员结构','人效','加盟/直营与分利规则']}
+];
+const TRI_STATES = ['有数据','无数据','待核实'];
+/* 附带口径修正：按指标名加底线/分层标注 */
+/* 风险约束层底线清单（跨五元，非时间元能力）——在三处指标统一提示 */
+const RISK_BASELINE='风险约束层底线清单：现金流 / 负债 / 投入规模 / 回本 / 失败损失，跨五元约束，非时间元能力；ROI 不得无上限，须加边际递减与现金约束。';
+const CALIBER = {
+  '现金流':RISK_BASELINE+' 本指标评的是现金能否支撑经营。',
+  '单店回本周期':RISK_BASELINE+' 本指标评回本周期 vs 现金流承受周期的时间结构。',
+  '扩张速度':RISK_BASELINE+' 本指标评扩张是否超组织承载力。',
+  '品牌资产':'商业势能拆四分：自身势能（品牌/渠道/内容/门店资产）→存量；环境势能→时间；势能转化→回路；杠杆→结构/回路。禁止整包「商业势能=存量」。',
+  '渠道资源':'商业势能拆四分：自身势能→存量；环境势能→时间；势能转化→回路；杠杆（撬动外部资源）→结构/回路。禁止整包归存量。',
+  '内容/口碑资产':'商业势能拆四分：自身势能→存量；势能转化（传播/口碑回路）→回路。禁止整包归存量。',
+  '门店资产':'商业势能拆四分：自身势能→存量。禁止整包「商业势能=存量」。',
+  '曝光':'购买链/流量转化：模型/动作层，非一级规律；是回路的一环，不等于回路本身。',
+  '到店':'购买链/流量转化：模型/动作层，非一级规律；回路工具（AARRR/购买链）调用，非回路本体。',
+  '转化':'购买链/流量转化：模型/动作层，非一级规律。',
+  '品类趋势':'战略模型（定位层）：定位已降为战略模型、非普适规律；趋势属时间外部条件，非企业内部能力。',
+  '用户需求':'产品的本质：顾客要的是填补缺失感/完成任务的工具，现有需求指标承接，不新增指标。',
+  '价格带':'战略模型（定位层）：定位已降为战略模型，非普适规律；价格带同时是性价比锚点挂靠指标。',
+  '消费场景':'战略模型（定位层）：定位已降为战略模型，非普适规律。',
+  '区域适配':'战略模型（定位层）：定位已降为战略模型，非普适规律。'
+};
+
+/* 指标卡下的锚点提示（纯展示，不新增输入项、不计分、不改算法） */
+function anchorNote(name){
+  const parts=[];
+  if(VALUE_INDS.includes(name)){
+    const a=VALUE_ANCHORS;
+    parts.push(`<details class="anchor-note value"><summary>▸ 锚点 · 性价比（顾客总价值/总成本）</summary><div class="nb">
+      <b>顾客总价值：</b>${a.value.join('、')}<br>
+      <b>顾客总成本：</b>${a.cost.join('、')}<br>
+      <b>判断句：</b>${a.judge}</div></details>`);
+  }
+  if(INTEREST_INDS.includes(name)){
+    const a=INTEREST_ANCHORS;
+    parts.push(`<details class="anchor-note interest"><summary>▸ 锚点 · 利益分配（结构元，优先级高）</summary><div class="nb">
+      <b>核心问：</b>${a.core}<br>
+      <b>红旗信号：</b>${a.red.join('；')}<br>
+      <b>给分参照：</b>${a.ref}</div></details>`);
+  }
+  // 信任公式锚点：挂在口碑/复购率/品牌资产/内容口碑资产，命中信任条件时提示
+  const te=TRUST_ELEMS.find(e=>e.ind===name);
+  if(te){
+    parts.push(`<details class="anchor-note trust"><summary>▸ 锚点 · 信任公式（${te.n}）</summary><div class="nb">
+      信任 = 可信度 × 专业度 × 亲密度 ／ 自私度。<b>有形证据：</b>${te.ev}<br>
+      （信任模型需在上文命中 ≥2 条件才触发；此处仅作评分参照，不单独计分。）</div></details>`);
+  }
+  if(CALIBER[name]){
+    parts.push(`<details class="anchor-note caliber"><summary>▸ 口径修正 · 分层/约束标注</summary><div class="nb">${CALIBER[name]}</div></details>`);
+  }
+  return parts.join('');
+}
+
+let priorMarks={}, trustConds={community:false,safety:false,ticket:false,relation:false}, trustNotes='', evidenceTri={}, checkText='', checkChoice='', evidenceDemo=false;
+
+function currentPre23(){ return {priorMarks,trustConds,trustNotes,evidenceTri,checkText,checkChoice,evidenceDemo}; }
+function applyPre23(d){
+  const m=mergePre23(d);
+  priorMarks=m.priorMarks; trustConds=m.trustConds; trustNotes=m.trustNotes; evidenceTri=m.evidenceTri; checkText=m.checkText; checkChoice=m.checkChoice; evidenceDemo=m.evidenceDemo;
+}
+function togglePre(head){ head.parentElement.classList.toggle('open'); const body=head.parentElement.querySelector('.pre-body'); if(body) body.style.display = head.parentElement.classList.contains('open')?'':'none'; }
+function evidenceComplete(tri){
+  const t=EVIDENCE_GROUPS.reduce((s,g)=>s+g.items.length,0);
+  const have=EVIDENCE_GROUPS.reduce((s,g)=>s+g.items.filter(it=>tri[g.name+'|'+it]==='有数据').length,0);
+  return {have,total:t};
+}
+function renderPre23(){
+  // L0 先验
+  const pl=document.getElementById('priorList');
+  if(pl) pl.innerHTML = PRIORS.map((p,i)=>{
+    const mk=priorMarks[i]||{status:'',note:''};
+    const dev = mk.status==='偏离';
+    return `<div style="padding:9px 0;border-bottom:1px dashed var(--line)">
+      <div style="display:flex;gap:8px;align-items:flex-start">
+        <span style="font-weight:800;color:var(--brand2);flex:none">${i+1}.</span>
+        <div style="flex:1">
+          <div style="font-size:12px">${p}</div>
+          <div class="toolbar-mini" style="margin:6px 0 0">
+            <span style="font-size:11px;color:var(--muted)">本企业实际：</span>
+            ${['符合','偏离'].map(s=>`<button class="chip" data-prior="${i}" data-status="${s}" style="cursor:pointer;${mk.status===s?(s==='偏离'?'background:#fee2e2;color:#991b1c;border-color:#fecaca':'background:#dcfce7;color:#166534;border-color:#bbf7d0'):''}">${s}</button>`).join('')}
+            <input class="prior-note" data-prior="${i}" value="${esc(mk.note||'')}" placeholder="偏离时注明原因" style="flex:1;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px">
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  if(pl){
+    pl.querySelectorAll('[data-prior][data-status]').forEach(b=>b.onclick=()=>{
+      const i=b.dataset.prior; priorMarks[i]={status:b.dataset.status,note:(priorMarks[i]||{}).note||''}; save(); renderPre23();
+    });
+    pl.querySelectorAll('.prior-note').forEach(el=>el.oninput=()=>{
+      const i=el.dataset.prior; priorMarks[i]=priorMarks[i]||{status:'',note:''}; priorMarks[i].note=el.value; save(); renderReportExtras();
+    });
+  }
+  const devCount=Object.values(priorMarks).filter(m=>m&&m.status==='偏离').length;
+  const pp=document.getElementById('priorPill'); if(pp) pp.textContent='偏离 '+devCount+' 项';
+  const preBody=document.querySelector('#prePanel .pre-body');
+  if(preBody) preBody.style.display = document.getElementById('prePanel').classList.contains('open')===false?'none':'';
+
+  // 信任条件
+  const tc=document.getElementById('trustConds');
+  if(tc) tc.innerHTML = TRUST_CONDITIONS.map(c=>
+    `<label class="chip" style="cursor:pointer;${trustConds[c.k]?'background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe':''}">
+      <input type="checkbox" data-trust="${c.k}" ${trustConds[c.k]?'checked':''} style="margin-right:5px;vertical-align:-1px">${c.n}</label>`).join('');
+  if(tc) tc.querySelectorAll('[data-trust]').forEach(el=>el.onchange=()=>{
+    trustConds[el.dataset.trust]=el.checked; save(); renderPre23(); renderReportExtras();
+  });
+  const hit=TRUST_CONDITIONS.filter(c=>trustConds[c.k]).length;
+  const tp=document.getElementById('trustPill');
+  if(tp){ tp.textContent=hit>=2?('已触发 '+hit+'/4'):('未触发 '+hit+'/4'); tp.style.background=hit>=2?'#16a34a':'#64748b'; }
+  const tb=document.getElementById('trustBody');
+  if(tb){
+    if(hit>=2){
+      tb.innerHTML=`<div class="dmsg" style="margin-top:0;background:#f0fdf4;border-color:#bbf7d0;color:#166534">
+        <b>信任模型已触发（命中 ${hit}/4 项）：</b>信任 = 可信度 × 专业度 × 亲密度 ／ 自私度。以下为各要素有形证据清单（挂现有指标作锚点，不新增指标、不单独计分）。</div>
+        ${TRUST_ELEMS.map(e=>`<div class="cf-row"><span class="nm" style="width:96px">${e.n}</span><span style="flex:1;font-size:12px">有形证据：${e.ev}</span><span class="tag" style="font-size:10px;background:#eff6ff;color:#1d4ed8;border-radius:5px;padding:1px 6px">锚点：${e.ind}</span></div>`).join('')}
+        <div style="margin-top:8px"><label style="font-size:11px;font-weight:800;color:var(--muted)">触发依据 / 备注</label>
+        <input id="trustNotes" value="${esc(trustNotes||'')}" placeholder="记录命中的条件与判断" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px"></div>`;
+      const tn=document.getElementById('trustNotes'); if(tn) tn.oninput=()=>{trustNotes=tn.value;save();renderReportExtras();};
+    } else {
+      tb.innerHTML=`<div class="dmsg" style="margin-top:0">信任模型未触发（条件不足，命中 ${hit}/4 项，需 ≥2 项）。不默认信任是所有社区餐饮的核心矛盾。</div>`;
+    }
+  }
+
+  // 证据层三态
+  const el=document.getElementById('evidenceList');
+  if(el) el.innerHTML = EVIDENCE_GROUPS.map(g=>`
+    <div style="margin-top:10px"><div style="font-size:12px;font-weight:800;color:var(--brand2);margin-bottom:5px">${g.name}</div>
+    ${g.items.map(it=>{
+      const cur=evidenceTri[g.name+'|'+it]||'';
+      return `<div class="cf-row"><span style="flex:1">${it}</span>
+        <span style="display:flex;gap:4px">${TRI_STATES.map(s=>{
+          const on=cur===s; const col=s==='有数据'?'#16a34a':s==='无数据'?'#dc2626':'#ca8a04';
+          return `<button class="chip" data-ev="${esc(g.name+'|'+it)}" data-state="${s}" style="cursor:pointer;font-size:10px;${on?'background:'+col+';color:#fff;border-color:'+col:''}">${s}</button>`;
+        }).join('')}</span></div>`;
+    }).join('')}</div>`).join('');
+  if(el) el.querySelectorAll('[data-ev][data-state]').forEach(b=>b.onclick=()=>{
+    evidenceTri[b.dataset.ev]=b.dataset.state; save(); renderPre23(); renderReportExtras();
+  });
+  const ec=evidenceComplete(evidenceTri);
+  const ep=document.getElementById('evPill'); if(ep) ep.textContent='完备度 '+ec.have+'/'+ec.total;
+  const edt=document.getElementById('evDemoTag'), edh=document.getElementById('evDemoHint');
+  if(edt) edt.style.display = evidenceDemo? '':'none';
+  if(edh) edh.style.display = evidenceDemo? '':'none';
+}
+
+/* 校验题：结构化选择(规律/结构/存量/回路/时间/其他)+自由文本；选择≠第一主要矛盾自动标红，不自动改结论 */
+function renderCheck(R){
+  const ta=document.getElementById('checkText'), sel=document.getElementById('checkChoice');
+  // 变量为真相源：案例加载/重置/导入后同步回控件
+  if(ta && ta.value!==(checkText||'')) ta.value=(checkText||'');
+  if(sel && sel.value!==(checkChoice||'')) sel.value=(checkChoice||'');
+  const box=document.getElementById('checkCompare');
+  if(!box) return;
+  const ch=checkChoice||'', chName=CHK_NAME[ch]||'未选择';
+  const firstTxt=R.first? R.first.name+' '+f1(R.first.score)+' 分（断点：'+R.contradictions(R.first).slice(0,3).map(x=>x.tag).join('、')+'）':'无（五元均达健康线）';
+  const filled=(checkText||'').trim().length>0;
+  const cls=(state)=> 'chk-verdict '+state;
+  if(!ch){
+    box.className=cls('wait');
+    box.innerHTML='<span class="vtag">待选</span><b>请先做结构化选择</b>（规律/结构/存量/回路/时间/其他），自由文本可补充说明。系统第一主要矛盾：'+firstTxt+'。';
+  } else if(ch==='other'){
+    box.className=cls('warn');
+    box.innerHTML='<span class="vtag">分类外</span><b>你选择了「其他」，不在五元分类内，无法机器比对</b>，请结合自由文本人工复核。系统第一主要矛盾：'+firstTxt+'。'+(filled?'<br>自由文本：'+esc(checkText):'');
+  } else if(!R.first){
+    box.className=cls('ok');
+    box.innerHTML='<span class="vtag">无矛盾</span><b>系统识别：五元均达健康线，无第一主要矛盾</b>；你选择「'+chName+'」。当前重点应为放大长板、固化机制。';
+  } else if(ch===R.first.key){
+    box.className=cls('ok');
+    box.innerHTML='<span class="vtag">一致 ✓</span><b>一致：</b>你选择「'+chName+'」，系统第一主要矛盾同为「'+R.first.name+'（'+f1(R.first.score)+' 分）」。'+(filled?'自由文本已记录。':'建议补充自由文本说明理由。');
+  } else {
+    box.className=cls('bad');
+    box.innerHTML='<span class="vtag">不一致 ✕ · 已标红</span><b>不一致，请复核：</b>你选择「'+chName+'」，但系统第一主要矛盾为「'+R.first.name+' '+f1(R.first.score)+' 分」。'+(filled?'<br>你的自由文本：'+esc(checkText):'')+'<br>断点：'+R.contradictions(R.first).slice(0,3).map(x=>x.tag).join('、')+'。请重新核对评分依据；系统不自动改结论。';
+  }
+}
+
+/* 报告四节：行业偏离 / 信任触发依据 / 数据缺口 / 校验题 */
+function renderReportExtras(R){
+  const body=document.getElementById('reportExtrasBody'); if(!body) return;
+  R=R||compute();
+  // 1 行业偏离
+  const dev=PRIORS.map((p,i)=>({p,m:priorMarks[i]})).filter(x=>x.m&&x.m.status==='偏离');
+  const priorSec=`<h3 style="font-size:13px;font-weight:800;margin:2px 0 6px">① 行业先验偏离项</h3>`+
+    (dev.length? `<div style="font-size:12px;color:#7f1d1d">${dev.map(x=>`· ${x.p}<br><span style="color:#b45309">本企业实际：${esc(x.m.note||'已标偏离')}</span>`).join('<br>')}</div>`
+      : `<div style="font-size:12px;color:var(--muted)">无偏离项（未标注或全部符合）。</div>`);
+  // 2 信任触发依据
+  const hit=TRUST_CONDITIONS.filter(c=>trustConds[c.k]);
+  const trustSec=`<h3 style="font-size:13px;font-weight:800;margin:14px 0 6px">② 信任模型触发依据</h3>`+
+    `<div style="font-size:12px">${hit.length>=2?'<b>已触发</b>':'<b>未触发（条件不足）</b>'} · 命中 ${hit.length}/4：${hit.length?hit.map(c=>c.n).join('；'):'无'}。${trustNotes?('<br>备注：'+esc(trustNotes)):''}</div>`;
+  // 3 数据缺口
+  const noData=EVIDENCE_GROUPS.flatMap(g=>g.items.filter(it=>evidenceTri[g.name+'|'+it]==='无数据').map(it=>g.name+' · '+it));
+  const toVerify=EVIDENCE_GROUPS.flatMap(g=>g.items.filter(it=>evidenceTri[g.name+'|'+it]==='待核实').map(it=>g.name+' · '+it));
+  const ev=evidenceComplete(evidenceTri);
+  const gapSec=`<h3 style="font-size:13px;font-weight:800;margin:14px 0 6px">③ 数据缺口</h3>`+
+    (evidenceDemo?`<div style="font-size:12px;color:#92400e;margin-bottom:4px"><b>演示填充标记：</b>以下证据三态为演示案例默认值（均已标准化为「待核实」），非真实采集数据。</div>`:'')+
+    `<div style="font-size:12px">证据完备度 <b>${ev.have}/${ev.total}</b>（仅「有数据」计入，完备度不参与计分、不改置信度）。</div>`+
+    `<div style="font-size:12px;color:#991b1b;margin-top:4px"><b>无数据（确认没有）：</b>${noData.length?noData.join('、'):'无'}</div>`+
+    `<div style="font-size:12px;color:#b45309;margin-top:4px"><b>待核实（还没查）：</b>${toVerify.length?toVerify.join('、'):'无'}</div>`;
+  // 4 校验题
+  const firstTxt=R.first? R.first.name+' '+f1(R.first.score)+' 分':'无（五元均达健康线）';
+  const chkChoice=checkChoice||'', chkName=CHK_NAME[chkChoice]||'未选择';
+  let verdictTxt, verdictColor;
+  if(!chkChoice){ verdictTxt='未做结构化选择'; verdictColor='#64748b'; }
+  else if(chkChoice==='other'){ verdictTxt='已选「其他」（分类外，需人工复核）'; verdictColor='#92400e'; }
+  else if(!R.first){ verdictTxt='系统无第一主要矛盾（五元均达健康线）'; verdictColor='#166534'; }
+  else if(chkChoice===R.first.key){ verdictTxt='✓ 一致：你与系统均指向「'+R.first.name+'」'; verdictColor='#166534'; }
+  else { verdictTxt='✕ 不一致（已标红）：你选「'+chkName+'」，系统为「'+R.first.name+'」——请复核'; verdictColor='#b91c1c'; }
+  const chk=`<h3 style="font-size:13px;font-weight:800;margin:14px 0 6px">④ 主要矛盾校验 · 生意本质</h3>`+
+    `<div style="font-size:12px"><b>问：</b>这门生意真正靠什么成立？</div>`+
+    `<div style="font-size:12px;margin-top:4px"><b>诊断者结构化选择：</b>${chkName}</div>`+
+    `<div style="font-size:12px;margin-top:4px"><b>诊断者自由文本：</b>${checkText?esc(checkText):'（未填写）'}</div>`+
+    `<div style="font-size:12px;margin-top:4px"><b>系统第一主要矛盾：</b>${firstTxt}</div>`+
+    `<div style="font-size:12px;margin-top:4px;color:${verdictColor}"><b>一致性判定：</b>${verdictTxt}。系统不自动改结论。</div>`;
+  body.innerHTML = priorSec+trustSec+gapSec+chk;
+}
+
+/* ==================== 初始化 ==================== */
+document.addEventListener('DOMContentLoaded',()=>{
+document.getElementById('cdate').value=new Date().toISOString().slice(0,10);
+document.getElementById('prePanel').classList.add('open');
+load();
+buildInputs();
+buildDscale();
+document.getElementById('dPill').textContent=DLEVELS[dLevel].lv;
+document.getElementById('btnCase').onclick=loadCase;
+document.getElementById('btnReset').onclick=resetAll;
+document.getElementById('btnDl').onclick=downloadReport;
+document.getElementById('btnExport').onclick=exportData;
+document.getElementById('importFile').addEventListener('change',e=>{ if(e.target.files[0]) importDataFile(e.target.files[0]); e.target.value='';});
+document.getElementById('btnSnapshot').onclick=saveSnapshot;
+document.getElementById('snapA').addEventListener('change',renderCompare);
+document.getElementById('snapB').addEventListener('change',renderCompare);
+document.getElementById('btnPrint').onclick=()=>{ renderReportExtras(); window.print();};
+document.getElementById('btnGuide').onclick=()=>openGuide();
+document.getElementById('btnGuidePrint').onclick=()=>{ document.body.classList.add('print-guide'); window.print();};
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-guide'));
+document.getElementById('guideSearch').addEventListener('input',()=>renderGuide());
+document.getElementById('guideModal').addEventListener('click',e=>{ if(e.target.id==='guideModal') closeGuide();});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeGuide();});
+['company','cdate','scorer','source','confidence'].forEach(id=>{
+document.getElementById(id).addEventListener('input',()=>{ save(); renderEvidence();});
+document.getElementById(id).addEventListener('change',()=>{ save(); renderEvidence();});
+});
+const checkEl=document.getElementById('checkText');
+if(checkEl) checkEl.addEventListener('input',()=>{checkText=checkEl.value;save();renderReportExtras();recalc();});
+const choiceEl=document.getElementById('checkChoice');
+if(choiceEl) choiceEl.addEventListener('change',()=>{checkChoice=choiceEl.value;save();renderReportExtras();recalc();});
+buildGuideTabs();
+renderPre23();
+recalc();
+renderSnapshots();
+});
+</script>
+</body>
+</html>
